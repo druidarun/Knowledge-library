@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Opens the app with internet, opens an article, then opens it again with the internet off
+# Opens the app with internet (new articles come), opens an article, then opens it again with the internet off
 shot() { adb exec-out screencap -p > "out/$1.png"; }
 APP=app.knowledge.library
 adb install -r apk/Knowledge-Library.apk | tee out/install.txt
