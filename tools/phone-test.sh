@@ -8,6 +8,8 @@ adb shell am start -W -n $APP/.MainActivity; sleep 25; shot 1-home
 adb shell input tap 540 1500; sleep 5; shot 2-article
 adb shell input keyevent 4; sleep 3; shot 3-back
 adb shell am force-stop $APP; adb shell svc wifi disable; adb shell svc data disable; sleep 5
-adb shell am start -W -n $APP/.MainActivity; sleep 15; shot 4-offline
-adb logcat -d -s chromium:V AndroidRuntime:E | tail -60 > out/log.txt
+adb logcat -c
+adb shell am start -W -n $APP/.MainActivity | tee out/offline-start.txt; sleep 4; shot 4-offline-early; sleep 14; shot 5-offline
+adb shell dumpsys activity activities | grep -E 'ResumedActivity|Hist' | head >> out/offline-start.txt
+adb logcat -d | grep -iE "$APP|chromium|AndroidRuntime|DEBUG|libc|lowmemory|am_|ActivityManager|ActivityTaskManager" | tail -150 > out/log.txt
 true
