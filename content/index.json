@@ -1,6 +1,6 @@
 {
  "app": 1,
- "updated": "2026-12-27T17:33:23.943Z",
+ "updated": "2026-12-27T17:53:08.996Z",
  "themes": [
   {
    "id": "money",
@@ -103,6 +103,16 @@
    "date": "2026-12-27",
    "minutes": 19,
    "rev": "790807ed4b"
+  },
+  {
+   "id": "what-money-is",
+   "theme": "money",
+   "day": 1,
+   "title": "What money really is, from gold to the rupee",
+   "summary": "A stone that never moves, cigarettes in a prison camp and a ₹500 note all did the same job. What makes money work, and what makes it fail.",
+   "date": "2026-12-27",
+   "minutes": 23,
+   "rev": "8d3fa0a841"
   }
  ]
 }
