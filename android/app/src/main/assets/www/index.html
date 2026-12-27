@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Knowledge Library</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self' https://raw.githubusercontent.com">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#16181d;--line:#d9dce3;--soft:#b9bec9;--mute:#565c69;--mark:#ffe27a;--hue:#1f4fd8}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#15171c;--ink:#eceef2;--line:#363a44;--soft:#565c69;--mute:#a9afbc;--mark:#7a5c00}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+main,header{max-width:62rem;margin:auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+h1,h2,h3{line-height:1.1}
+button,input,textarea{font:inherit;color:inherit}
+button,.button{display:inline-block;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);font-weight:600;text-decoration:none;color:inherit}
+button.main,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid #1f4fd8;outline-offset:2px}
+[hidden]{display:none!important}
+header{padding-top:20px;display:grid;gap:12px}
+header h1{font-size:clamp(1.9rem,6vw,3rem);margin:0}header h1 a{color:inherit;text-decoration:none}
+#count{color:var(--mute);margin:-6px 0 0}
+#q{width:100%;font-size:17px;padding:12px 14px;border:2px solid var(--ink);border-radius:4px;background:var(--bg)}
+main{padding-top:20px;padding-bottom:64px}
+.shelf{display:flex;align-items:flex-end;gap:3px;height:clamp(270px,46vw,380px);border-bottom:12px solid var(--ink)}
+.spine{flex:1 1 0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:14px 0 12px;background:var(--c);color:#fff;text-decoration:none;border-radius:4px 4px 0 0}
+.spine:nth-child(6n+1){height:94%}.spine:nth-child(6n+2){height:82%}.spine:nth-child(6n+3){height:100%}.spine:nth-child(6n+4){height:86%}.spine:nth-child(6n+5){height:91%}.spine:nth-child(6n){height:79%}
+.spine b{writing-mode:vertical-rl;flex:1;min-height:0;display:flex;align-items:center;font-size:clamp(16px,2.6vw,25px);line-height:1.08}
+.spine span{font-size:15px;font-weight:600;border-top:2px solid #fff;padding-top:6px;width:70%;text-align:center}
+.shelf+.shelf{margin-top:26px}
+.next{display:grid;gap:6px;margin:28px 0 0;padding:22px;background:var(--c);color:#fff;text-decoration:none;border-radius:4px}
+.next b{font-size:clamp(1.4rem,4vw,2rem);line-height:1.1}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0;align-items:center}
+.say{color:var(--mute);margin:14px 0}
+.top{background:var(--c);color:#fff;padding:22px;border-radius:4px}
+.top h2{font-size:clamp(1.7rem,5vw,2.7rem);margin:0 0 8px}.top p{margin:0;max-width:40em}
+.list{list-style:none;margin:8px 0;padding:0}.list li{border-bottom:1px solid var(--line)}
+.list li>a,.list li>div{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:10px;padding:16px 0;align-items:baseline;color:inherit;text-decoration:none}
+.list b{font-size:1.1em;line-height:1.25;display:block}.list div,.list .d,.list small{color:var(--mute)}
+.list small,.next small{font-size:.9rem}
+mark{background:var(--mark);color:inherit}
+.contents{display:flex;gap:18px;overflow-x:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 0;margin:18px 0}
+.contents a{flex:none;color:inherit;padding:10px 0;font-size:.95rem}
+#note{display:block;width:100%;min-height:130px;padding:12px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);font-size:16px;margin-top:8px}
+label{font-weight:700}
+</style>
+<style id="readcss"></style>
+</head>
+<body>
+<header>
+  <h1><a href="#home">Knowledge Library</a></h1>
+  <p id="count">Opening your shelf</p>
+  <input id="q" type="search" placeholder="Search every topic and every word" aria-label="Search every topic">
+</header>
+<main id="view"></main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+{
+ "app": 1,
+ "updated": "2026-12-27T17:33:23.943Z",
+ "themes": [
+  {
+   "id": "money",
+   "color": "#1f4fd8",
+   "title": "How Money Runs the World",
+   "blurb": "What money is, who makes it, and why it sometimes breaks. By Sunday you can follow any budget, rate cut or currency story.",
+   "days": [
+    "What money really is, from gold to the rupee",
+    "How banks create money out of a loan",
+    "Why prices rise, and who gains when they do",
+    "How the dollar came to rule",
+    "India’s 1991 crisis",
+    "The 2008 crash, step by step",
+    "Recap and quiz: money"
+   ]
+  },
+  {
+   "id": "middle-east",
+   "color": "#b0431d",
+   "title": "The Making of the Modern Middle East",
+   "blurb": "A century of borders, oil and revolutions behind today’s headlines.",
+   "days": [
+    "The Ottoman collapse and the lines on the map",
+    "1948 and 1967: the wars that still shape everything",
+    "Oil, and how the Gulf states became rich",
+    "1979, the year that changed the region",
+    "Sunni and Shia: faith, power and the Saudi–Iran rivalry",
+    "The Arab Spring, and why most of it failed",
+    "Recap and quiz: the Middle East"
+   ]
+  },
+  {
+   "id": "india",
+   "color": "#7a2a8c",
+   "title": "India Since 1947",
+   "blurb": "The decisions that made the republic, and the arguments that never ended.",
+   "days": [
+    "How 560 princely states were joined into one country",
+    "Writing the Constitution: the debates that mattered",
+    "How the states were redrawn by language",
+    "The Green Revolution, and its price",
+    "The Emergency, 1975 to 1977",
+    "From telephones to UPI: how India went digital",
+    "Recap and quiz: India since 1947"
+   ]
+  },
+  {
+   "id": "chips",
+   "color": "#0d6f7c",
+   "title": "Chips and AI",
+   "blurb": "How sand became the most fought-over product on earth.",
+   "days": [
+    "What a chip actually does",
+    "Why one island makes the best chips",
+    "The Dutch machine nobody else can build",
+    "The chip war between America and China",
+    "How AI models learn, without the mystery",
+    "Can India build a chip industry?",
+    "Recap and quiz: chips and AI"
+   ]
+  },
+  {
+   "id": "mind",
+   "color": "#c02556",
+   "title": "How We Decide",
+   "blurb": "Why sensible people make strange choices, and how others use that.",
+   "days": [
+    "Two ways of thinking, and what survived the scrutiny",
+    "Why clever people believe wrong things",
+    "Risk: what we fear and what we should",
+    "Game theory: when your best move depends on mine",
+    "How crowds turn wise, or mad",
+    "Persuasion, from bazaars to apps",
+    "Recap and quiz: decisions"
+   ]
+  },
+  {
+   "id": "empires",
+   "color": "#6b5412",
+   "title": "How Empires Rise and Fall",
+   "blurb": "What made a few states rule millions, and what undid them.",
+   "days": [
+    "Rome: how a republic became an empire",
+    "The Mongols, and the world they joined together",
+    "Why the Mughal empire came apart",
+    "How a trading company took India",
+    "Britain’s empire: the money, the ships and the end",
+    "Why the Soviet Union vanished without a war",
+    "Recap and quiz: empires"
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "india-1991-crisis",
+   "theme": "money",
+   "day": 5,
+   "title": "India’s 1991 crisis",
+   "summary": "India was two weeks from being unable to pay for imports. How it got there, what the gold really did, and why the reforms lasted.",
+   "date": "2026-12-27",
+   "minutes": 19,
+   "rev": "790807ed4b"
+  }
+ ]
+}

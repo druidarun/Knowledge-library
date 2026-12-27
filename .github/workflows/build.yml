@@ -1,0 +1,26 @@
+name: Build the app
+# Builds the app WITHOUT a signature and leaves it on the branch "build". The signing key is never in this repository.
+on:
+  push: { branches: [main], paths: ['android/**', '.github/workflows/build.yml'] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: branch-build
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - run: gradle -p android assembleRelease --no-daemon 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
+      - if: always()
+        run: |
+          mkdir out; tail -60 build.log > out/build.log
+          cp android/app/build/outputs/apk/release/*.apk out/unsigned.apk || true
+          cp "$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1)lib/apksigner.jar" out/ || true
+          cd out && git init -q -b build && git add -A
+          git -c user.name=build -c user.email=build@users.noreply.github.com commit -qm "Build of ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" build
