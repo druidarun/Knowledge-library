@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import '../android/app/src/main/assets/www/core.js';
-const DIR = new URL('../content/', import.meta.url), APP = 1; // APP: the newest version of the app itself
+const DIR = new URL('../content/', import.meta.url), APP = 2; // APP: the newest version of the app itself
 const { themes } = JSON.parse(fs.readFileSync(new URL('themes.json', DIR), 'utf8')), wrong = [], reads = [], places = new Map();
 themes.forEach(t => { if (!/^[a-z0-9-]+$/.test(t.id) || !/^#[0-9a-f]{6}$/i.test(t.color) || !t.title || !t.blurb || t.days?.length !== 7) wrong.push(`themes.json: ${t.id || '?'} needs id, color (#rrggbb), title, blurb and 7 days`); });
 for (const file of fs.readdirSync(new URL('reads/', DIR)).filter(f => f.endsWith('.md')).sort()) {
@@ -23,6 +23,13 @@ for (const file of fs.readdirSync(new URL('reads/', DIR)).filter(f => f.endsWith
   if ((md.match(/^\? /gm) || []).length < 5) bad('Test yourself needs 5 lines "? question", each with "= answer" under it');
   if (day < 7 && (md.match(/\]\(https:\/\//g) || []).length < 5) bad('needs 5 or more links to sources');
   if (/<[a-z][^>]*>|^# /im.test(md.replace(/```[^]*?```/g, ''))) bad('no HTML and no "# " heading: they show as plain text');
+  // Pictures: an article opens with a drawing, and shows its ideas as it goes
+  const { bad: blocks, kinds } = Lib.check(md); blocks.forEach(bad);
+  const drawn = kinds.filter(k => k === 'svg').length, others = new Set(kinds.filter(k => !['svg', 'idea', 'short'].includes(k)));
+  if (!/^\s*```svg\n/.test(md)) bad('it opens with an svg drawing, before "## The big question"');
+  if (!kinds.includes('short')) bad('the block "short" is missing');
+  if (day < 7 && (drawn < 4 || others.size < 3)) bad(`has ${drawn} svg drawings and ${others.size} other kinds of block (${[...others].join(', ')}): 4 drawings and 3 kinds or more`);
+  if (day === 7 && drawn < 2) bad('a recap has 2 svg drawings or more');
   const place = head.theme + ' ' + day; if (places.has(place)) bad(`${place} is taken by ${places.get(place)}`); places.set(place, file);
   // The app gets the article without its head
   reads.push({ id, theme: head.theme, day, title: head.title, summary: head.summary, date: head.date, minutes: Math.round(words / 170), rev: createHash('sha1').update(raw).digest('hex').slice(0, 10) });

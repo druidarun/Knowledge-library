@@ -6,6 +6,46 @@ date: 2026-12-28
 summary: When a bank lends, it does not hand over a saver’s money. It types a new deposit into being. How that works, what stops it, and why economists still argue about it.
 ---
 
+```svg
+A bank lends by writing. The deposit that it writes is new money.
+<svg viewBox="0 0 360 240">
+<rect x="0" y="0" width="360" height="240" rx="0" fill="night"/>
+<circle cx="30" cy="30" r="1.6" fill="white"/>
+<circle cx="70" cy="18" r="1.6" fill="white"/>
+<circle cx="130" cy="34" r="1.6" fill="white"/>
+<circle cx="200" cy="16" r="1.6" fill="white"/>
+<circle cx="250" cy="40" r="1.6" fill="white"/>
+<circle cx="330" cy="24" r="1.6" fill="white"/>
+<circle cx="300" cy="60" r="1.6" fill="white"/>
+<circle cx="20" cy="80" r="1.6" fill="white"/>
+<circle cx="304" cy="42" r="16" fill="sand"/>
+<path d="M18.92 76.84L85.0 39.08000000000001L151.07999999999998 76.84Z" fill="sky"/>
+<rect x="26" y="76.84" width="118.0" height="10.62" rx="0" fill="sky"/>
+<rect x="33.08" y="87.46000000000001" width="15.34" height="50.739999999999995" rx="0" fill="white"/>
+<rect x="62.58" y="87.46000000000001" width="15.34" height="50.739999999999995" rx="0" fill="white"/>
+<rect x="92.08" y="87.46000000000001" width="15.34" height="50.739999999999995" rx="0" fill="white"/>
+<rect x="121.58" y="87.46000000000001" width="15.34" height="50.739999999999995" rx="0" fill="white"/>
+<rect x="18.92" y="138.2" width="132.16" height="11.799999999999999" rx="0" fill="sky"/>
+<circle cx="85.0" cy="62.68000000000001" r="7.08" fill="gold"/>
+<rect x="0" y="150" width="360" height="90" rx="0" fill="wood"/>
+<path d="M150 172L336 160L352 222L142 230Z" fill="white"/>
+<path d="M170 186L326 177M168 214L330 204" fill="none" stroke="soft" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="236" y="204" font-size="22" text-anchor="middle" fill="leaf" font-weight="800">+ ₹10,00,000</text>
+<g transform="translate(300 178) rotate(-52)">
+<rect x="8" y="-7" width="104" height="14" rx="4" fill="clay"/>
+<rect x="30" y="-7" width="8" height="14" rx="0" fill="gold"/>
+<path d="M8 -7L-12 0L8 7Z" fill="gold"/>
+</g>
+</svg>
+```
+
+```short
+- When a bank lends, it writes a new deposit into your account. No saver’s balance falls.
+- When you repay, that money vanishes again.
+- A bank is held back by its borrowers, its losses, the interest rate, and the need to settle with other banks.
+- Economists agree on the bookkeeping, and argue about how much it matters.
+```
+
 ## The big question
 
 Suppose your bank approves a car loan of ₹10 lakh this afternoon. By evening your account shows ₹10 lakh more. Whose money is it?
@@ -13,6 +53,11 @@ Suppose your bank approves a car loan of ₹10 lakh this afternoon. By evening y
 Most people answer that it belongs to other customers. Savers put money in, the bank keeps some and lends out the rest. But if it were so, some saver’s balance should have fallen by ₹10 lakh when yours went up. Nobody’s did. Every saver in the bank still has what they had at lunch, and you have ₹10 lakh that did not exist that morning.
 
 This is how most modern money begins. On 30 November 2026 the public in India held [about ₹339 lakh crore of money](https://rbidocs.rbi.org.in/rdocs/Wss/PDFs/WSS11122026_E89C11313D31447D7A142DCBFE79FE6BD.PDF), by the Reserve Bank’s broad count. Notes and coins were about ₹43 lakh crore of that. Nearly all the rest was deposits, which are promises made by banks.
+
+```facts
+₹339 lakh cr | all the money the public held, 30 November 2026
+₹43 lakh cr | of it was notes and coins
+```
 
 If a bank can make money by typing, why is every bank not infinitely rich? Why do banks fail? And why do they advertise so hard for your savings?
 
@@ -33,6 +78,15 @@ So the first lesson of modern banking was not that bankers create too many recei
 ### The bank that believed in its own pen
 
 A century later, some Scottish landowners tested how far a bank can go. Douglas, Heron & Company, known as the Ayr Bank, [opened in November 1769](https://electricscotland.com/history/banking/chapter9.htm). Its original list of 136 partners included two dukes and several earls, but not one banker. The bank lent freely, not least to its own partners, and paid out in its own printed notes.
+
+```timeline
+The short life of the Ayr Bank
+November 1769 | Opens with 136 partners, among them two dukes, and not one banker
+By May 1772 | Over £200,000 of its notes are out, and about £400,000 of bills are drawn on London
+12 June 1772 | News comes that a London banking house has failed
+25 June 1772 | It stops paying coin for its notes | *
+Afterwards | Note holders are repaid in full. The partners lose their land
+```
 
 Printing the notes was easy. Keeping them out was not. A borrower spent them, and whoever received them soon brought them back, directly or through another bank, and asked for coin. The Ayr Bank had little coin. So it borrowed in London, at a cost, to pay for the notes that kept returning.
 
@@ -85,6 +139,30 @@ When Asha takes a loan of ₹10 lakh from Bank A, both sides grow together.
 | Before | nothing from Asha | nothing to Asha |
 | After | ₹10 lakh, her loan | ₹10 lakh, her deposit |
 
+```svg
+One loan makes two entries at once. The bank’s books grow on both sides.
+<svg viewBox="0 0 360 268">
+<text x="180" y="24" font-size="16" text-anchor="middle" font-weight="700">Bank A’s books</text>
+<text x="98" y="48" font-size="14" text-anchor="middle" fill="mute">It is owed</text>
+<text x="262" y="48" font-size="14" text-anchor="middle" fill="mute">It owes</text>
+<rect x="38" y="152" width="120" height="62" rx="3" fill="steel"/>
+<rect x="202" y="152" width="120" height="62" rx="3" fill="steel"/>
+<text x="98" y="188" font-size="14" text-anchor="middle" fill="night">Old loans</text>
+<text x="262" y="188" font-size="14" text-anchor="middle" fill="night">Old deposits</text>
+<rect x="38" y="92" width="120" height="56" rx="3" fill="hue"/>
+<rect x="202" y="92" width="120" height="56" rx="3" fill="leaf"/>
+<text x="98" y="117" font-size="14" text-anchor="middle" fill="bg" font-weight="700">Asha’s loan</text>
+<text x="98" y="137" font-size="14" text-anchor="middle" fill="bg" font-weight="700">+ ₹10 lakh</text>
+<text x="262" y="117" font-size="14" text-anchor="middle" fill="bg" font-weight="700">Her deposit</text>
+<text x="262" y="137" font-size="14" text-anchor="middle" fill="bg" font-weight="700">+ ₹10 lakh</text>
+<path d="M98 86V62" fill="none" stroke="ink" stroke-width="2" stroke-linecap="round" arrow="end"/>
+<path d="M262 86V62" fill="none" stroke="ink" stroke-width="2" stroke-linecap="round" arrow="end"/>
+<path d="M180 60V222" fill="none" stroke="ink" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M26 218H334" fill="none" stroke="ink" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="180" y="250" font-size="14" text-anchor="middle" font-weight="700">Both sides rise together, by a pen stroke</text>
+</svg>
+```
+
 Asha is no richer. She has ₹10 lakh, and she owes ₹10 lakh. The bank is no richer either, apart from the interest that it hopes to earn. But the money that can be spent in the country has gone up by ₹10 lakh.
 
 Think of it as two promises exchanged. Asha promises to pay the bank over five years. The bank promises to pay anyone she names today. Shops will not accept Asha’s promise, but they will accept the bank’s. A bank turns private promises into public ones, and charges for the service.
@@ -94,6 +172,51 @@ Think of it as two promises exchanged. Asha promises to pay the bank over five y
 Asha buys the car. The dealer has an account at Bank B, and Bank B will not accept Bank A’s promise as final payment. It wants something better.
 
 That something is **reserves**: the balances that banks themselves hold at the Reserve Bank. Reserves are the banks’ own money. You cannot hold them. When Asha pays, the RBI moves ₹10 lakh from Bank A’s balance to Bank B’s.
+
+```svg
+When Asha buys the car, reserves move between the two banks’ accounts at the RBI.
+<svg viewBox="0 0 360 286">
+<path d="M135.2 42.4L180.0 16.799999999999997L224.8 42.4Z" fill="hue"/>
+<rect x="140" y="42.4" width="80.0" height="7.2" rx="0" fill="hue"/>
+<rect x="144.8" y="49.599999999999994" width="10.4" height="34.4" rx="0" fill="white"/>
+<rect x="164.8" y="49.599999999999994" width="10.4" height="34.4" rx="0" fill="white"/>
+<rect x="184.8" y="49.599999999999994" width="10.4" height="34.4" rx="0" fill="white"/>
+<rect x="204.8" y="49.599999999999994" width="10.4" height="34.4" rx="0" fill="white"/>
+<rect x="135.2" y="84.0" width="89.60000000000001" height="8.0" rx="0" fill="hue"/>
+<circle cx="180.0" cy="32.8" r="4.800000000000001" fill="gold"/>
+<text x="180" y="112" font-size="15" text-anchor="middle" font-weight="700">RBI</text>
+<rect x="24" y="126" width="312" height="48" rx="6" fill="tint"/>
+<rect x="34" y="134" width="92" height="32" rx="4" fill="hue"/>
+<rect x="234" y="134" width="92" height="32" rx="4" fill="hue"/>
+<text x="80" y="155" font-size="14" text-anchor="middle" fill="bg" font-weight="700">A: − 10 lakh</text>
+<text x="280" y="155" font-size="14" text-anchor="middle" fill="bg" font-weight="700">B: + 10 lakh</text>
+<path d="M136 150H222" fill="none" stroke="gold" stroke-width="5" stroke-linecap="round" arrow="end"/>
+<path d="M27.68 209.36L68.0 186.32L108.32 209.36Z" fill="clay"/>
+<rect x="32" y="209.36" width="72.0" height="6.4799999999999995" rx="0" fill="clay"/>
+<rect x="36.32" y="215.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="54.32" y="215.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="72.32" y="215.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="90.32" y="215.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="27.68" y="246.8" width="80.64" height="7.199999999999999" rx="0" fill="clay"/>
+<circle cx="68.0" cy="200.72" r="4.32" fill="gold"/>
+<path d="M251.68 209.36L292.0 186.32L332.32 209.36Z" fill="leaf"/>
+<rect x="256" y="209.36" width="72.0" height="6.4799999999999995" rx="0" fill="leaf"/>
+<rect x="260.32" y="215.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="278.32" y="215.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="296.32" y="215.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="314.32" y="215.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="251.68" y="246.8" width="80.64" height="7.199999999999999" rx="0" fill="leaf"/>
+<circle cx="292.0" cy="200.72" r="4.32" fill="gold"/>
+<path d="M68 180V186M292 180V186" fill="none" stroke="soft" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="68" y="274" font-size="13" text-anchor="middle" font-weight="700">Bank A (Asha)</text>
+<text x="292" y="274" font-size="13" text-anchor="middle" font-weight="700">Bank B (dealer)</text>
+<rect x="158" y="216" width="44" height="16" rx="5" fill="red"/>
+<path d="M166 216Q170 202 182 202T198 216Z" fill="red"/>
+<circle cx="168" cy="233" r="5" fill="ink"/>
+<circle cx="192" cy="233" r="5" fill="ink"/>
+<text x="180" y="258" font-size="13" text-anchor="middle" fill="mute">the car</text>
+</svg>
+```
 
 | | Bank A | Bank B |
 | --- | --- | --- |
@@ -105,6 +228,14 @@ Across the whole system, the new deposit is still there. It has only changed own
 
 It can fill the hole in three ways. It can attract new deposits, borrow from other banks, or sell something. All of them cost money. This is why banks chase your savings: not because they need them *before* they can lend, but because they need them *after*, to hold on to what they have lent.
 
+```flow
+Why a bank still needs your savings
+The bank lends | It writes ₹10 lakh into Asha’s account
+Asha spends | The deposit moves to the dealer’s bank
+The bank settles | It loses ₹10 lakh of its reserves at the RBI
+The bank must refill | It attracts savers, borrows from other banks, or sells something
+```
+
 A bank that lends much faster than its rivals bleeds reserves every evening. That was the Ayr Bank’s fate.
 
 ### How money dies
@@ -112,6 +243,26 @@ A bank that lends much faster than its rivals bleeds reserves every evening. Tha
 Each month Asha pays an instalment. Her deposit goes down, and so does her loan. The part that repays the loan passes to nobody. It vanishes from both sides of the bank’s books.
 
 [Repaying a bank loan destroys money](https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/2014/money-creation-in-the-modern-economy), as surely as lending creates it. The country’s stock of money grows mainly when new loans run ahead of repayments. If everyone decided to clear their debts at once, much of the money that we use would disappear.
+
+```svg
+The country’s money is like water in a tub. New loans fill it and repayments drain it.
+<svg viewBox="0 0 360 264">
+<rect x="0" y="0" width="360" height="264" rx="0" fill="tint"/>
+<path d="M70 110H290V176Q290 214 252 214H108Q70 214 70 176Z" fill="white"/>
+<path d="M78 142Q104 134 130 142T182 142T234 142T282 142V176Q282 206 252 206H108Q78 206 78 176Z" fill="sky"/>
+<path d="M60 110H300" fill="none" stroke="steel" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M108 214L100 232M252 214L260 232" fill="none" stroke="steel" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 52H102Q118 52 118 68V84H100V70H20Z" fill="steel"/>
+<rect x="50" y="34" width="8" height="20" rx="0" fill="steel"/>
+<rect x="36" y="28" width="36" height="8" rx="4" fill="red"/>
+<path d="M102 86H116V142H102Z" fill="sky"/>
+<text x="134" y="46" font-size="14" text-anchor="start" font-weight="700">New loans pour money in</text>
+<text x="180" y="182" font-size="15" text-anchor="middle" fill="night" font-weight="700">All the money we use</text>
+<rect x="172" y="212" width="16" height="12" rx="0" fill="steel"/>
+<path d="M175 224H185V250H175Z" fill="sky"/>
+<text x="196" y="246" font-size="14" text-anchor="start" font-weight="700">Repayments drain it</text>
+</svg>
+```
 
 The interest is different. It is the bank’s income. The bank spends it on salaries, rent, depositors’ interest and dividends, so it goes back into other people’s accounts.
 
@@ -125,6 +276,10 @@ The Bank of England’s authors list several brakes. In plain words:
 - **The price of money.** The central bank sets the interest rate at which banks deal with it. This feeds into what they charge Asha. The authors call monetary policy the ultimate limit.
 
 So a bank does create money, but only the kind that somebody wants to borrow, that somebody else wants to hold, and that can be paid out on demand at any moment.
+
+```idea
+A bank can write a deposit. It cannot make anyone keep it.
+```
 
 ### Why the textbook multiplier misleads
 
@@ -178,6 +333,14 @@ This also makes sense of the rate decisions you read about. At its meeting of 2 
 **Yes.** Werner, and the Bank of England’s authors in calmer words, point to the books. No saver is asked, and no fund is emptied. The loan and the deposit appear together. To call a bank a go-between hides its most important power, which is to decide who gets new money, and for what.
 
 **Not in any sense that matters.** Selgin, in [a paper of 2024](https://www.cato.org/sites/cato.org/files/2024-04/working-paper-80-updated-2.pdf), accepts the bookkeeping. He thinks few economists ever doubted it. But he calls it “superficial and irrelevant”. Borrowers borrow to spend. Within days the deposit goes to another bank, and the lender must settle in real reserves. In the end it can keep the loan only if somebody chooses to hold its deposits, which means to save. He offers the Ayr Bank as proof of what happens to a bank that lends on thin air alone.
+
+```compare
+Is it money “out of nothing”?
+Werner: yes | Selgin: it hardly matters
+No saver is asked and no fund is emptied | Nobody ever doubted the bookkeeping
+Loan and deposit appear together | The borrower spends it within days
+Banks decide who gets new money | The bank must then find real funds
+```
 
 Much of the quarrel is about time. In the first minute, Werner is right that nothing had to be collected. By the end of the week, Selgin is right that the bank must find funds. They still differ about the system as a whole. If all banks lend together, the drains between them largely cancel out. Selgin replies that settlement still limits them when reserves are scarce.
 

@@ -1,7 +1,9 @@
 'use strict';
 {
 // Where new articles come from. Everything that was downloaded stays on the phone
-const FEED = 'https://raw.githubusercontent.com/druidarun/Knowledge-library/main/content/', APP = 1;
+const FEED = 'https://raw.githubusercontent.com/druidarun/Knowledge-library/main/content/', APP = 2;
+// Some networks block that address. Then the same files come by GitHub's other door
+const DOOR = 'https://api.github.com/repos/druidarun/Knowledge-library/contents/content/';
 const { esc, html, heads, plain, day, READ } = Lib, $ = id => document.getElementById(id), view = $('view');
 $('readcss').textContent = READ;
 let index = { themes: [], reads: [], updated: '' }, texts = {}, prog = {}, status = '', size = 1;
@@ -40,7 +42,7 @@ function folder(t) {
 }
 function reader(r) {
   const t = theme(r.theme), list = all(), after = list[list.indexOf(r) + 1], text = md(r);
-  return `<article style="--hue:${hue(t)}"><div class="top" style="--c:${color(t)}"><p><a href="#t-${esc(r.theme)}" style="color:#fff">${esc(t?.title || 'Theme')}</a>, day ${esc(r.day)}</p><h2 style="margin-top:10px">${esc(r.title)}</h2><p>${esc(r.summary)}</p></div>
+  return `<article style="--hue:${hue(t)};--tint:${hue(t)}22"><div class="top" style="--c:${color(t)}"><p><a href="#t-${esc(r.theme)}" style="color:#fff">${esc(t?.title || 'Theme')}</a>, day ${esc(r.day)}</p><h2 style="margin-top:10px">${esc(r.title)}</h2><p>${esc(r.summary)}</p></div>
   <nav class="contents">${heads(text).map(h => `<a href="#" data-jump="${h.id}">${esc(h.text)}</a>`).join('')}</nav>
   <div class="row"><button data-size="-1" aria-label="Smaller text">A−</button><button data-size="1" aria-label="Larger text">A+</button><button data-flag="star" aria-pressed="${!!p(r.id).star}">Star</button></div>
   <div id="body" class="read" style="font-size:${size}em">${html(text)}</div>
@@ -94,19 +96,24 @@ addEventListener('hashchange', () => { flush(); $('q').value = ''; draw(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); else sync(); });
 
 // ---- new articles ----
-const load = async (url, kind) => { const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000); try { const r = await fetch(url, { cache: 'no-store', signal: stop.signal }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r[kind](); } finally { clearTimeout(t); } };
+const load = async (url, kind, head) => { const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000); try { const r = await fetch(url, { cache: 'no-store', signal: stop.signal, headers: head || {} }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r[kind](); } finally { clearTimeout(t); } };
+let door = false; // true: the first address failed, so the other one is asked at once
+const fromFeed = async (path, mark, kind) => {
+  if (!door) try { return await load(`${FEED}${path}?v=${encodeURIComponent(mark)}`, kind); } catch { door = true; }
+  try { return await load(`${DOOR}${path}?ref=main`, kind, { Accept: 'application/vnd.github.raw+json' }); } catch (e) { door = false; throw e; }
+};
 const tell = text => { status = text; if ($('status')) $('status').textContent = text; };
 let last = 0, busy = false;
 async function sync(asked) {
   if (busy || (!asked && Date.now() - last < 15 * 6e4)) return;
   busy = true; tell('Looking for new topics');
   try {
-    const fresh = await load(FEED + 'index.json?t=' + Date.now(), 'json');
+    const fresh = await fromFeed('index.json', Date.now(), 'json');
     if (!right(fresh)) throw new Error('form');
     let came = 0, missed = 0;
     for (const r of fresh.reads) {
       if (texts[r.id]?.rev === r.rev) continue;
-      try { const text = await load(`${FEED}reads/${r.id}.md?v=${encodeURIComponent(r.rev)}`, 'text'); texts[r.id] = { rev: r.rev, md: text }; await put('text:' + r.id, texts[r.id]); came++; tell(`Downloading: ${came} new`); } catch { missed++; }
+      try { const text = await fromFeed(`reads/${r.id}.md`, r.rev, 'text'); texts[r.id] = { rev: r.rev, md: text }; await put('text:' + r.id, texts[r.id]); came++; tell(`Downloading: ${came} new`); } catch { missed++; }
     }
     index = fresh; await put('index', fresh); last = Date.now();
     const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });

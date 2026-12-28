@@ -1,6 +1,6 @@
 {
- "app": 1,
- "updated": "2026-12-28T16:03:06.880Z",
+ "app": 2,
+ "updated": "2026-12-28T16:09:13.141Z",
  "themes": [
   {
    "id": "money",
@@ -102,7 +102,7 @@
    "summary": "When a bank lends, it does not hand over a saver’s money. It types a new deposit into being. How that works, what stops it, and why economists still argue about it.",
    "date": "2026-12-28",
    "minutes": 23,
-   "rev": "f0e322c618"
+   "rev": "0b0a4ce2ea"
   },
   {
    "id": "india-1991-crisis",
@@ -111,8 +111,8 @@
    "title": "India’s 1991 crisis",
    "summary": "India was two weeks from being unable to pay for imports. How it got there, what the gold really did, and why the reforms lasted.",
    "date": "2026-12-27",
-   "minutes": 19,
-   "rev": "790807ed4b"
+   "minutes": 18,
+   "rev": "b5d5bafd88"
   },
   {
    "id": "what-money-is",
@@ -122,7 +122,7 @@
    "summary": "A stone that never moves, cigarettes in a prison camp and a ₹500 note all did the same job. What makes money work, and what makes it fail.",
    "date": "2026-12-27",
    "minutes": 23,
-   "rev": "8d3fa0a841"
+   "rev": "6e2a621d8c"
   }
  ]
 }

@@ -6,11 +6,48 @@ date: 2026-12-27
 summary: India was two weeks from being unable to pay for imports. How it got there, what the gold really did, and why the reforms lasted.
 ---
 
+```svg
+In the summer of 1991 India flew gold abroad, to raise dollars and avoid missing a payment.
+<svg viewBox="0 0 360 240">
+<rect x="0" y="0" width="360" height="240" rx="0" fill="sky"/>
+<circle cx="300" cy="50" r="24" fill="gold"/>
+<path d="M20 66Q22 48 42 52Q52 34 72 48Q92 44 92 66Z" fill="white" fill-opacity="0.8"/>
+<path d="M236 112Q240 98 254 102Q264 88 280 100Q296 98 296 112Z" fill="white" fill-opacity="0.8"/>
+<g transform="translate(168 92) rotate(-8) scale(1.25)"><path d="M-84 0Q-84 -13 -60 -13H52Q82 -12 92 2Q82 13 52 13H-60Q-84 13 -84 0Z" fill="white"/><path d="M-78 -10L-98 -42H-80L-54 -12Z" fill="hue"/><path d="M-8 4L-46 52H-24L34 6Z" fill="steel"/><path d="M4 -12L-18 -38H-4L34 -12Z" fill="soft"/><circle cx="-40" cy="-3" r="3" fill="night"/><circle cx="-25" cy="-3" r="3" fill="night"/><circle cx="-10" cy="-3" r="3" fill="night"/><circle cx="5" cy="-3" r="3" fill="night"/><circle cx="20" cy="-3" r="3" fill="night"/><circle cx="35" cy="-3" r="3" fill="night"/><path d="M66 -10Q80 -8 84 -2H66Z" fill="night"/></g>
+<path d="M0 178Q90 166 180 176T360 172V240H0Z" fill="night"/>
+<path d="M76 222L84 204L122 204L130 222Z" fill="gold"/>
+<path d="M84 204L122 204L119 209L87 209Z" fill="sand"/>
+<path d="M134 222L142 204L180 204L188 222Z" fill="gold"/>
+<path d="M142 204L180 204L177 209L145 209Z" fill="sand"/>
+<path d="M192 222L200 204L238 204L246 222Z" fill="gold"/>
+<path d="M200 204L238 204L235 209L203 209Z" fill="sand"/>
+<path d="M105 203L113 185L151 185L159 203Z" fill="gold"/>
+<path d="M113 185L151 185L148 190L116 190Z" fill="sand"/>
+<path d="M163 203L171 185L209 185L217 203Z" fill="gold"/>
+<path d="M171 185L209 185L206 190L174 190Z" fill="sand"/>
+<path d="M134 184L142 166L180 166L188 184Z" fill="gold"/>
+<path d="M142 166L180 166L177 171L145 171Z" fill="sand"/>
+<text x="310" y="222" font-size="20" text-anchor="middle" fill="white" font-weight="800">1991</text>
+</svg>
+```
+
+```short
+- India borrowed abroad through the 1980s. When lenders took fright, it had about two weeks of import money left.
+- It sent gold overseas twice, in May and in July 1991, so as not to miss a payment.
+- It cut the rupee’s value and then opened up industry and trade.
+- Experts still argue about what caused the crisis, and about how much of India’s growth 1991 explains.
+```
+
 ## The big question
 
 In July 1991, India had enough foreign exchange to pay for about a fortnight of imports. Finance minister Manmohan Singh told Parliament so in his [budget speech](https://www.indiabudget.gov.in/doc/bspeech/bs199192.pdf), putting reserves at around ₹2,500 crore. Within a few weeks that summer the country airlifted gold abroad, cut the value of its currency twice in three days, and dismantled much of an industrial system built over four decades.
 
 How does a country of 85 crore people, with growing factories and farms, come that close to being unable to pay for a shipload of oil? And why did the scare end in lasting reform, when earlier scares had not?
+
+```facts
+2 weeks | of imports was all that India could pay for in July 1991
+$766 billion | of reserves in September 2026
+```
 
 The answer still matters. India’s caution about foreign debt, its habit of holding very large reserves, and the shape of its private sector all trace back to this episode. In September 2026 reserves stood at [about $766 billion](https://theprint.in/economy/same-x-ray-different-skeleton-inside-indias-766-billion-forex-reserves/3055955/). In 1991 short-term foreign debt was larger than the entire reserve; today it is about 43% of it.
 
@@ -56,6 +93,41 @@ There were two separate gold operations, under two different governments. They a
 
 **The second, in July 1991,** used the Reserve Bank’s own gold. The RBI pledged 46.91 tonnes to the Bank of England and the Bank of Japan for a loan of $405 million. Both insisted that the metal physically leave India, so it was flown to London in four consignments from 4 July.
 
+```svg
+Two gold deals, two months apart, under two governments.
+<svg viewBox="0 0 360 270">
+<text x="92" y="26" font-size="16" text-anchor="middle" font-weight="700">May 1991</text>
+<text x="268" y="26" font-size="16" text-anchor="middle" font-weight="700">July 1991</text>
+<path d="M180 14V256" fill="none" stroke="line" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="46" font-size="12" text-anchor="middle" fill="mute">gold taken from smugglers</text>
+<text x="268" y="46" font-size="12" text-anchor="middle" fill="mute">the RBI’s own gold</text>
+<path d="M65 104L73 86L111 86L119 104Z" fill="gold"/>
+<path d="M73 86L111 86L108 91L76 91Z" fill="sand"/>
+<path d="M241 104L249 86L287 86L295 104Z" fill="gold"/>
+<path d="M249 86L287 86L284 91L252 91Z" fill="sand"/>
+<path d="M212 104L220 86L258 86L266 104Z" fill="gold"/>
+<path d="M220 86L258 86L255 91L223 91Z" fill="sand"/>
+<path d="M270 104L278 86L316 86L324 104Z" fill="gold"/>
+<path d="M278 86L316 86L313 91L281 91Z" fill="sand"/>
+<path d="M226 85L234 67L272 67L280 85Z" fill="gold"/>
+<path d="M234 67L272 67L269 72L237 72Z" fill="sand"/>
+<path d="M256 85L264 67L302 67L310 85Z" fill="gold"/>
+<path d="M264 67L302 67L299 72L267 72Z" fill="sand"/>
+<text x="92" y="128" font-size="16" text-anchor="middle" font-weight="700">20 tonnes</text>
+<text x="268" y="128" font-size="16" text-anchor="middle" font-weight="700">46.91 tonnes</text>
+<path d="M92 138V162" fill="none" stroke="hue" stroke-width="4" stroke-linecap="round" arrow="end"/>
+<path d="M268 138V162" fill="none" stroke="hue" stroke-width="4" stroke-linecap="round" arrow="end"/>
+<text x="92" y="182" font-size="13" text-anchor="middle">Union Bank of</text>
+<text x="92" y="199" font-size="13" text-anchor="middle">Switzerland</text>
+<text x="268" y="182" font-size="13" text-anchor="middle">Bank of England and</text>
+<text x="268" y="199" font-size="13" text-anchor="middle">Bank of Japan</text>
+<rect x="28" y="212" width="128" height="34" rx="5" fill="leaf"/>
+<rect x="204" y="212" width="128" height="34" rx="5" fill="leaf"/>
+<text x="92" y="234" font-size="15" text-anchor="middle" fill="bg" font-weight="700">$200 million</text>
+<text x="268" y="234" font-size="15" text-anchor="middle" fill="bg" font-weight="700">$405 million</text>
+</svg>
+```
+
 C. Rangarajan, then deputy governor, [later described the operation](https://theprint.in/pageturner/excerpt/how-chandra-shekhar-govt-and-rbi-hatched-a-plan-to-lease-out-indias-gold-in-1991/1236610). The law let the RBI borrow only from other central banks and only for a month at a time, so the loan had to be rolled over monthly. Special permission was needed to fly gold out without a customs declaration. On the way to Bombay airport the convoy halted after a suspected tyre burst on one of its cars, leaving a van full of the nation’s gold standing in the street until it could move on.
 
 The sums were small even then. Their value was the message: India would hand over its gold before it missed a payment. In a country where a family pawns its jewellery only as a last resort, the public understood exactly what that meant.
@@ -64,13 +136,73 @@ The sums were small even then. Their value was the message: India would hand ove
 
 P.V. Narasimha Rao became prime minister on 21 June. He was a veteran who had been preparing for retirement, and he led a minority government. He chose as finance minister not a politician but an economist: Manmohan Singh, a former RBI governor.
 
-| Date | What happened |
-| --- | --- |
-| 1 July | First devaluation, by 7 to 9% against major currencies |
-| 3 July | Second devaluation, by about 11% |
-| 4 to 18 July | RBI gold leaves for London in four consignments |
-| 18 July | Singh explains the gold deals to Parliament |
-| 24 July | New industrial policy tabled; the budget is presented the same day |
+```timeline
+Five weeks that changed the economy
+21 June | Narasimha Rao becomes prime minister
+1 July | First devaluation, by 7 to 9% against major currencies
+3 July | Second devaluation, by about 11% | *
+4 to 18 July | RBI gold leaves for London in four consignments
+18 July | Singh explains the gold deals to Parliament
+24 July | The new industrial policy and the budget, on the same day | *
+```
+
+```svg
+In round numbers, one dollar went from about ₹21 to about ₹26 in three days.
+<svg viewBox="0 0 360 232">
+<text x="92" y="28" font-size="14" text-anchor="middle" font-weight="700">Before July 1991</text>
+<text x="268" y="28" font-size="14" text-anchor="middle" font-weight="700">After 3 July</text>
+<ellipse cx="92" cy="184.0" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="184.0" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="178.8" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="178.8" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="173.6" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="173.6" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="168.4" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="168.4" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="163.2" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="163.2" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="158.0" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="158.0" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="152.8" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="152.8" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="147.6" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="147.6" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="142.4" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="142.4" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="137.2" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="137.2" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="132.0" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="132.0" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="126.8" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="126.8" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="121.6" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="121.6" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="116.39999999999999" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="116.4" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="111.2" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="111.2" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="106.0" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="106.0" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="100.8" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="100.8" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="95.6" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="95.6" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="90.39999999999999" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="90.4" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="85.2" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="85.2" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="92" cy="80.0" rx="34" ry="7" fill="gold"/><ellipse cx="92" cy="80.0" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="184.0" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="184.0" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="178.8" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="178.8" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="173.6" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="173.6" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="168.4" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="168.4" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="163.2" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="163.2" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="158.0" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="158.0" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="152.8" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="152.8" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="147.6" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="147.6" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="142.4" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="142.4" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="137.2" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="137.2" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="132.0" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="132.0" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="126.8" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="126.8" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="121.6" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="121.6" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="116.39999999999999" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="116.4" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="111.2" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="111.2" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="106.0" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="106.0" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="100.8" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="100.8" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="95.6" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="95.6" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="90.39999999999999" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="90.4" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="85.2" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="85.2" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="80.0" rx="34" ry="7" fill="gold"/><ellipse cx="268" cy="80.0" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="74.8" rx="34" ry="7" fill="red"/><ellipse cx="268" cy="74.8" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="69.6" rx="34" ry="7" fill="red"/><ellipse cx="268" cy="69.6" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="64.39999999999999" rx="34" ry="7" fill="red"/><ellipse cx="268" cy="64.4" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="59.19999999999999" rx="34" ry="7" fill="red"/><ellipse cx="268" cy="59.2" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<ellipse cx="268" cy="54.0" rx="34" ry="7" fill="red"/><ellipse cx="268" cy="54.0" rx="34" ry="7" fill="none" stroke="wood" stroke-width="1"/>
+<text x="92" y="214" font-size="15" text-anchor="middle" font-weight="700">about ₹21 = $1</text>
+<text x="268" y="214" font-size="15" text-anchor="middle" font-weight="700">about ₹26 = $1</text>
+<path d="M146 122H210" fill="none" stroke="hue" stroke-width="4" stroke-linecap="round" arrow="end"/>
+</svg>
+```
 
 The devaluation came in two steps on purpose. The first tested the reaction and the second finished the job. It nearly stopped halfway. By [Jairam Ramesh’s account](https://business-standard.com/article/current-affairs/who-was-the-real-star-of-2-stage-rupee-devaluation-in-1991-115083100033_1.html), Rao grew nervous about the political storm and phoned Singh early on 3 July to call off the second step. Singh rang Rangarajan at 9:30 am. The RBI had already acted at 9:00. Singh, Ramesh writes, was delighted, though he passed on the news to the prime minister with less enthusiasm.
 
@@ -91,17 +223,53 @@ Think of the nation as having one dollar account.
 - **Money in:** exports, remittances from workers abroad, foreign loans and investment, NRI deposits.
 - **Money out:** imports, interest, loan repayments, withdrawals by depositors.
 
+```svg
+The nation’s dollar account. By mid-1991 far more was draining out than coming in.
+<svg viewBox="0 0 360 290">
+<rect x="110" y="70" width="140" height="150" rx="4" fill="white"/>
+<rect x="114" y="190" width="132" height="26" rx="2" fill="sky"/>
+<path d="M108 66V222H252V66" fill="none" stroke="steel" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M114 128H246" fill="none" stroke="red" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="180" y="120" font-size="13" text-anchor="middle" fill="red">a safe level</text>
+<text x="180" y="182" font-size="13" text-anchor="middle" fill="night" font-weight="700">mid-1991</text>
+<text x="56" y="26" font-size="15" text-anchor="middle" font-weight="700">Money in</text>
+<text x="304" y="26" font-size="15" text-anchor="middle" font-weight="700">Money out</text>
+<path d="M78 56H112" fill="none" stroke="leaf" stroke-width="3" stroke-linecap="round" arrow="end"/>
+<text x="8" y="60" font-size="13" text-anchor="start">Exports</text>
+<path d="M92 86H112" fill="none" stroke="leaf" stroke-width="4" stroke-linecap="round" arrow="end"/>
+<text x="8" y="90" font-size="13" text-anchor="start">Remittances</text>
+<path d="M86 116H112" fill="none" stroke="leaf" stroke-width="3" stroke-linecap="round" arrow="end"/>
+<text x="8" y="120" font-size="13" text-anchor="start">New loans</text>
+<path d="M250 146H284" fill="none" stroke="red" stroke-width="4" stroke-linecap="round" arrow="end"/>
+<text x="290" y="150" font-size="13" text-anchor="start">Oil</text>
+<path d="M250 176H284" fill="none" stroke="red" stroke-width="4" stroke-linecap="round" arrow="end"/>
+<text x="290" y="180" font-size="13" text-anchor="start">Interest</text>
+<path d="M250 206H284" fill="none" stroke="red" stroke-width="4" stroke-linecap="round" arrow="end"/>
+<text x="290" y="210" font-size="13" text-anchor="start">Lenders</text>
+<text x="290" y="226" font-size="13" text-anchor="start">leaving</text>
+<text x="180" y="250" font-size="14" text-anchor="middle" font-weight="700">What is left are the reserves</text>
+<text x="180" y="272" font-size="13" text-anchor="middle" fill="mute">The country cannot print dollars</text>
+</svg>
+```
+
 If trade and remittances do not cover imports and interest, the country has a **current account deficit**. India’s reached [3.5% of GDP in 1990-91](https://www.imf.org/external/pubs/ft/wp/2004/wp0443.pdf). That is manageable as long as someone keeps lending. When they stop, the gap comes out of **reserves**, the stock of foreign money held by the central bank.
 
 ### Why it speeds up at the end
 
 A run on a country works like a run on a bank. Each step makes the next more likely:
 
-1. Reserves fall, so lenders worry.
-2. Lenders refuse to renew short-term loans, and depositors withdraw.
-3. Those withdrawals drain reserves further.
-4. Traders expect a devaluation. Importers rush to pay now, and exporters delay bringing dollars home.
-5. Reserves fall faster, which proves the worriers right.
+```flow
+How a run on a country feeds itself
+Reserves fall | Lenders begin to worry
+Lenders pull out | Short-term loans are not renewed, and depositors withdraw
+Reserves fall further | The withdrawals are paid in dollars
+Traders act | Importers rush to pay, and exporters keep dollars abroad
+@ Reserves fall faster, which proves the worriers right
+```
+
+```idea
+A long loan cannot run away. A short one can be gone by Friday.
+```
 
 This is why the mix of debt matters as much as the amount. Long-term loans from governments cannot run. Short-term credit and NRI deposits can.
 
@@ -121,6 +289,41 @@ RBI foreign currency assets at the end of March, US$ billion, without gold
 1992 | 5.6
 1993 | 6.4
 1994 | 15.1
+```
+
+```svg
+Each crate is one week of imports. A rough rule asks for about 13. India could pay for 2.
+<svg viewBox="0 0 360 188">
+<text x="16" y="28" font-size="14" text-anchor="start" font-weight="700">Rule of thumb: three months</text>
+<rect x="16.0" y="38" width="21" height="24" rx="2" fill="soft"/><path d="M16.0 50H37.0" fill="none" stroke="mute" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="41.3" y="38" width="21" height="24" rx="2" fill="soft"/><path d="M41.3 50H62.3" fill="none" stroke="mute" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="66.6" y="38" width="21" height="24" rx="2" fill="soft"/><path d="M66.6 50H87.6" fill="none" stroke="mute" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="91.9" y="38" width="21" height="24" rx="2" fill="soft"/><path d="M91.9 50H112.9" fill="none" stroke="mute" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="117.2" y="38" width="21" height="24" rx="2" fill="soft"/><path d="M117.2 50H138.2" fill="none" stroke="mute" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="142.5" y="38" width="21" height="24" rx="2" fill="soft"/><path d="M142.5 50H163.5" fill="none" stroke="mute" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="167.8" y="38" width="21" height="24" rx="2" fill="soft"/><path d="M167.8 50H188.8" fill="none" stroke="mute" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="193.1" y="38" width="21" height="24" rx="2" fill="soft"/><path d="M193.1 50H214.1" fill="none" stroke="mute" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="218.4" y="38" width="21" height="24" rx="2" fill="soft"/><path d="M218.4 50H239.4" fill="none" stroke="mute" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="243.70000000000002" y="38" width="21" height="24" rx="2" fill="soft"/><path d="M243.7 50H264.7" fill="none" stroke="mute" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="269.0" y="38" width="21" height="24" rx="2" fill="soft"/><path d="M269.0 50H290.0" fill="none" stroke="mute" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="294.3" y="38" width="21" height="24" rx="2" fill="soft"/><path d="M294.3 50H315.3" fill="none" stroke="mute" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="319.6" y="38" width="21" height="24" rx="2" fill="soft"/><path d="M319.6 50H340.6" fill="none" stroke="mute" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="16" y="100" font-size="14" text-anchor="start" font-weight="700">India, July 1991: about a fortnight</text>
+<rect x="16.0" y="110" width="21" height="24" rx="2" fill="red"/><path d="M16.0 122H37.0" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="41.3" y="110" width="21" height="24" rx="2" fill="red"/><path d="M41.3 122H62.3" fill="none" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="66.6" y="110" width="21" height="24" rx="2" fill="none" stroke="line" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="91.9" y="110" width="21" height="24" rx="2" fill="none" stroke="line" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="117.2" y="110" width="21" height="24" rx="2" fill="none" stroke="line" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="142.5" y="110" width="21" height="24" rx="2" fill="none" stroke="line" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="167.8" y="110" width="21" height="24" rx="2" fill="none" stroke="line" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="193.1" y="110" width="21" height="24" rx="2" fill="none" stroke="line" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="218.4" y="110" width="21" height="24" rx="2" fill="none" stroke="line" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="243.7" y="110" width="21" height="24" rx="2" fill="none" stroke="line" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="269.0" y="110" width="21" height="24" rx="2" fill="none" stroke="line" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="294.3" y="110" width="21" height="24" rx="2" fill="none" stroke="line" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="319.6" y="110" width="21" height="24" rx="2" fill="none" stroke="line" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="16" y="166" font-size="13" text-anchor="start" fill="mute">1 crate = 1 week of imports</text>
+</svg>
 ```
 
 There is a trap in this data that is worth knowing. The RBI’s *total* reserves for March 1991 look healthier than the year before, at $5.8 billion against $4.0 billion. The reason is that in October 1990 the RBI began valuing its gold at the market price instead of a very old official one. On paper the gold rose from about $0.5 billion to $3.5 billion. The spendable part, shown above, was shrinking all the while. Even that figure was propped up by the January IMF loan.

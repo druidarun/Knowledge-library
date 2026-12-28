@@ -6,6 +6,46 @@ date: 2026-12-27
 summary: A stone that never moves, cigarettes in a prison camp and a ₹500 note all did the same job. What makes money work, and what makes it fail.
 ---
 
+```svg
+Four things that have all been money: a stone from Yap, a cigarette, a banknote and a payment on a phone.
+<svg viewBox="0 0 360 236">
+<rect x="0" y="0" width="360" height="236" rx="0" fill="sky"/>
+<circle cx="312" cy="44" r="20" fill="gold"/>
+<path d="M0 176Q90 156 180 172T360 164V236H0Z" fill="sand"/>
+<path d="M0 196Q120 180 240 194T360 190V236H0Z" fill="clay" fill-opacity="0.35"/>
+<path d="M34 170Q44 110 38 62" fill="none" stroke="wood" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38 64Q8 48 0 74Q22 62 38 64Q20 34 4 38Q30 40 38 64Q52 28 76 40Q50 44 38 64Q70 54 84 78Q58 64 38 64Z" fill="leaf"/>
+<ellipse cx="98" cy="192" rx="50" ry="8" fill="night"/>
+<circle cx="98" cy="142" r="48" fill="steel"/><circle cx="92.24" cy="136.24" r="38.400000000000006" fill="soft" fill-opacity="0.5"/><circle cx="98" cy="142" r="9.600000000000001" fill="night"/>
+<g transform="translate(168 176) rotate(-14)">
+<rect x="0" y="0" width="62" height="11" rx="2" fill="white"/>
+<rect x="44" y="0" width="18" height="11" rx="2" fill="clay"/>
+</g>
+<path d="M166 174Q158 160 168 150T164 130" fill="none" stroke="mute" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="196" y="96" width="92" height="46" rx="4" fill="leaf"/>
+<rect x="201" y="101" width="82" height="36" rx="2" fill="sand"/>
+<circle cx="264" cy="119.0" r="12" fill="leaf" fill-opacity="0.55"/>
+<text x="226" y="125.0" font-size="15" text-anchor="middle" fill="night" font-weight="700">₹500</text>
+<rect x="296" y="108" width="50" height="88" rx="8" fill="night"/>
+<rect x="301" y="117" width="40" height="66" rx="3" fill="white"/>
+<circle cx="321" cy="142" r="11" fill="leaf"/>
+<path d="M316 142L320 146L327 137" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="309" y="162" width="24" height="4" rx="2" fill="soft"/>
+<rect x="313" y="170" width="16" height="4" rx="2" fill="soft"/>
+<text x="98" y="224" font-size="14" text-anchor="middle" fill="night" font-weight="700">Stone</text>
+<text x="200" y="224" font-size="14" text-anchor="middle" fill="night" font-weight="700">Cigarette</text>
+<text x="242" y="86" font-size="14" text-anchor="middle" fill="night" font-weight="700">Note</text>
+<text x="320" y="224" font-size="14" text-anchor="middle" fill="night" font-weight="700">UPI</text>
+</svg>
+```
+
+```short
+- Money is whatever people trust others to accept. It has been stone, cigarettes, silver and now mostly numbers.
+- It needs a limited supply and a sure use. It does not need gold.
+- It fails when it is easy to copy, or when its issuer makes too much of it.
+- Your ₹500 note, your ₹10 coin and your bank balance are promises from three different people.
+```
+
 ## The big question
 
 Take a ₹500 note out of your wallet and read it. The Governor of the Reserve Bank promises to pay the bearer five hundred rupees. But the thing in your hand is five hundred rupees. So what exactly is being promised?
@@ -38,6 +78,27 @@ A chief inspected each new stone. Its value depended on its size, its shape, the
 
 After that, it stayed there. A family might give a stone as a wedding gift, or to seal an alliance, or for food after a storm. The stone did not move. What changed was the shared knowledge of whose it was. Every member of the community could know the history of each one.
 
+```svg
+On Yap the stone stays where it is. Only the public knowledge of its owner moves.
+<svg viewBox="0 0 360 250">
+<rect x="0" y="0" width="360" height="250" rx="0" fill="tint"/>
+<path d="M0 200Q180 184 360 200V250H0Z" fill="sand"/>
+<path d="M22 134L62 96L102 134Z" fill="wood"/>
+<rect x="34" y="134" width="56" height="54" rx="0" fill="clay"/>
+<rect x="54" y="154" width="16" height="34" rx="0" fill="night"/>
+<path d="M258 134L298 96L338 134Z" fill="wood"/>
+<rect x="270" y="134" width="56" height="54" rx="0" fill="clay"/>
+<rect x="290" y="154" width="16" height="34" rx="0" fill="night"/>
+<ellipse cx="180" cy="204" rx="48" ry="7" fill="night"/>
+<circle cx="180" cy="158" r="44" fill="steel"/><circle cx="174.72" cy="152.72" r="35.2" fill="soft" fill-opacity="0.5"/><circle cx="180" cy="158" r="8.8" fill="night"/>
+<path d="M104 66Q180 34 252 64" fill="none" stroke="hue" stroke-width="3" stroke-linecap="round" arrow="end"/>
+<text x="180" y="30" font-size="15" text-anchor="middle" font-weight="700">“It is theirs now”</text>
+<text x="62" y="84" font-size="14" text-anchor="middle">Old owner</text>
+<text x="298" y="84" font-size="14" text-anchor="middle">New owner</text>
+<text x="180" y="232" font-size="14" text-anchor="middle" fill="night" font-weight="700">The stone never moves</text>
+</svg>
+```
+
 This sounds odd until you think about your own bank account. When you pay a shopkeeper by UPI, no object travels between you. Two records change. The archaeologist Scott Fitzpatrick has gone further, and compares rai to Bitcoin, where a public list of transactions is held by many people at once. Not everybody accepts that. Graeber, for one, disputed that rai should count as a currency at all.
 
 ### The prison camp that invented a currency
@@ -62,6 +123,33 @@ India ran a far larger experiment six centuries earlier. Muhammad bin Tughlaq ru
 
 Between 1329 and 1332 the Sultan [issued tokens of brass and copper](https://rbi.org.in/scripts/mc_medieval.aspx) that were to pass at a value far above that of their metal. Each carried a declaration of what it was worth, and some added a reminder: “He who obeys the Sultan, obeys the Compassionate.”
 
+```svg
+A silver coin was worth its metal. A brass token was worth far more than its metal, so forging it paid.
+<svg viewBox="0 0 360 262">
+<text x="100" y="28" font-size="15" text-anchor="middle" font-weight="700">Silver coin</text>
+<text x="262" y="28" font-size="15" text-anchor="middle" font-weight="700">Brass token</text>
+<circle cx="100" cy="70" r="30" fill="steel"/>
+<circle cx="100" cy="70" r="23" fill="soft"/>
+<circle cx="262" cy="70" r="30" fill="gold"/>
+<circle cx="262" cy="70" r="23" fill="sand"/>
+<path d="M88 70H112M100 58V82" fill="none" stroke="ink" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M250 70H274M262 58V82" fill="none" stroke="wood" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="126" width="46" height="86" rx="2" fill="steel"/>
+<rect x="106" y="126" width="46" height="86" rx="2" fill="hue"/>
+<rect x="210" y="196" width="46" height="16" rx="2" fill="gold"/>
+<rect x="268" y="126" width="46" height="86" rx="2" fill="hue"/>
+<path d="M30 212H334" fill="none" stroke="ink" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="71" y="230" font-size="13" text-anchor="middle">Metal</text>
+<text x="129" y="230" font-size="13" text-anchor="middle">Face</text>
+<text x="233" y="230" font-size="13" text-anchor="middle">Metal</text>
+<text x="291" y="230" font-size="13" text-anchor="middle">Face</text>
+<path d="M233 188V130" fill="none" stroke="red" stroke-width="3" stroke-dasharray="5 5" arrow="both"/>
+<text x="233" y="120" font-size="13" text-anchor="middle" fill="red" font-weight="700">the forger’s gain</text>
+<text x="100" y="252" font-size="13" text-anchor="middle" fill="mute">No gain in copying</text>
+<text x="262" y="252" font-size="13" text-anchor="middle" fill="mute">Big gain in copying</text>
+</svg>
+```
+
 What defeated him was forgery. If a brass disc can be worth a silver coin, then anyone with brass and a hammer owns a mint. Fakes poured in. In the end he did something remarkable, and redeemed the tokens in metal coin, genuine and forged alike.
 
 He is often called a fool for this. But the RBI’s museum notes that no empty treasury drove him to it, and the idea was close to what we use now. A token can work as money. The issuer must be able to control how many exist.
@@ -79,6 +167,16 @@ In the late nineteenth century silver kept getting cheaper, while Britain counte
 It closed the mints. The public could no longer turn silver into rupees. The coins looked the same as before, but something basic had changed. Rupees were now scarce because the government made them scarce. Their value could rise above that of the metal inside.
 
 It did. At first the exchange rate fell. By 1898 it had [climbed to 1 shilling 4 pence](https://gutenberg.org/files/49166/49166-h/49166-h.htm), or 15 rupees to the pound, and it was still there in 1913. In that year a young economist published a book on the subject, his first. The rupee, he observed, was now “virtually a note printed on silver”. He was John Maynard Keynes.
+
+```timeline
+How the rupee came loose from metal
+1540–45 | Sher Shah Suri issues a silver coin of about 11.5 grams, the rupiya
+Until 1893 | Anyone can take silver to the mint and have it made into rupees
+1893 | The mints close to the public: the government now controls the supply | *
+1898 | The rupee settles at 1s 4d, or 15 to the pound
+1913 | Keynes calls it virtually a note printed on silver
+1971 | America stops giving gold for dollars, and the last link goes
+```
 
 ### The last link to gold
 
@@ -118,6 +216,53 @@ The rupees around you are promises from different people:
 2. **Coins, and the one-rupee note,** are issued by the Government of India, although the RBI puts them into circulation.
 3. **Bank deposits** are owed to you by your bank. When you pay by UPI, you are passing on a bank’s promise and not the RBI’s.
 
+```svg
+Three kinds of rupee are promises from three different people.
+<svg viewBox="0 0 360 270">
+<path d="M13.68 51.36L54.0 28.320000000000007L94.32 51.36Z" fill="hue"/>
+<rect x="18" y="51.36" width="72.0" height="6.4799999999999995" rx="0" fill="hue"/>
+<rect x="22.32" y="57.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="40.32" y="57.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="58.32" y="57.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="76.32" y="57.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="13.68" y="88.8" width="80.64" height="7.199999999999999" rx="0" fill="hue"/>
+<circle cx="54.0" cy="42.72" r="4.32" fill="gold"/>
+<path d="M139.68 51.36L180.0 28.320000000000007L220.32 51.36Z" fill="clay"/>
+<rect x="144" y="51.36" width="72.0" height="6.4799999999999995" rx="0" fill="clay"/>
+<rect x="148.32" y="57.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="166.32" y="57.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="184.32" y="57.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="202.32" y="57.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="139.68" y="88.8" width="80.64" height="7.199999999999999" rx="0" fill="clay"/>
+<circle cx="180.0" cy="42.72" r="4.32" fill="gold"/>
+<path d="M265.68 51.36L306.0 28.320000000000007L346.32 51.36Z" fill="leaf"/>
+<rect x="270" y="51.36" width="72.0" height="6.4799999999999995" rx="0" fill="leaf"/>
+<rect x="274.32" y="57.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="292.32" y="57.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="310.32" y="57.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="328.32" y="57.84" width="9.36" height="30.959999999999997" rx="0" fill="white"/>
+<rect x="265.68" y="88.8" width="80.64" height="7.199999999999999" rx="0" fill="leaf"/>
+<circle cx="306.0" cy="42.72" r="4.32" fill="gold"/>
+<text x="54" y="118" font-size="13" text-anchor="middle" font-weight="700">Reserve Bank</text>
+<text x="180" y="118" font-size="13" text-anchor="middle" font-weight="700">Government</text>
+<text x="306" y="118" font-size="13" text-anchor="middle" font-weight="700">Your bank</text>
+<rect x="30" y="130" width="48" height="26" rx="3" fill="sand"/>
+<text x="54" y="148" font-size="13" text-anchor="middle" fill="night" font-weight="700">₹500</text>
+<circle cx="180" cy="143" r="15" fill="gold"/>
+<text x="180" y="148" font-size="13" text-anchor="middle" fill="night" font-weight="700">₹10</text>
+<rect x="296" y="128" width="20" height="31" rx="3" fill="night"/>
+<rect x="299" y="132" width="14" height="21" rx="1" fill="white"/>
+<path d="M58 164Q80 214 146 230" fill="none" stroke="hue" stroke-width="3" stroke-linecap="round" arrow="end"/>
+<path d="M180 164V204" fill="none" stroke="clay" stroke-width="3" stroke-linecap="round" arrow="end"/>
+<path d="M302 166Q282 214 214 230" fill="none" stroke="leaf" stroke-width="3" stroke-linecap="round" arrow="end"/>
+<circle cx="180" cy="222" r="9" fill="skin"/>
+<path d="M160 258Q160 234 180 234T200 258Z" fill="ink"/>
+<text x="62" y="226" font-size="13" text-anchor="middle" fill="mute">a note</text>
+<text x="210" y="192" font-size="13" text-anchor="middle" fill="mute">a coin</text>
+<text x="312" y="226" font-size="13" text-anchor="middle" fill="mute">a deposit</text>
+</svg>
+```
+
 The third kind is the largest in modern economies. In Britain at the end of 2013, deposits were 97% of the money held by the public. How banks bring that money into being is tomorrow’s subject.
 
 ### What keeps the promise good
@@ -129,13 +274,31 @@ If gold is not holding it up, what is? Four things, and the stories above show e
 - **Law.** Notes are **legal tender**, which means that they are a lawful way to pay a debt.
 - **Expectation.** You take a note because you believe the next person will. That belief is about other people, not about paper.
 
+```idea
+A note is worth something because you expect the next person to take it.
+```
+
 Expectation can do surprising things by itself. After the 1991 Gulf War, Kurdish northern Iraq fell out of Saddam Hussein’s control. In May 1993 Baghdad cancelled the old 25-dinar notes and gave citizens three weeks to change them for new ones with Saddam’s portrait. People in the north could not do so. [They went on using the old notes](https://people.ischool.berkeley.edu/~hal/NYTimes/2004-01-15.html), nicknamed Swiss dinars because the printing plates had been made in Switzerland.
+
+```compare
+Two currencies in one country
+Saddam dinar | Swiss dinar
+A government, a central bank and an army behind it | No government behind it at all
+Cash grew from 22 to 584 billion in four years | Nobody was printing more
+Inflation of about 250% a year | One bought 300 Saddam dinars by spring 2003
+```
 
 Now look at the two. The Saddam dinar had a government, a central bank and an army behind it. Cash in circulation went from 22 billion to 584 billion dinars in four years, and inflation averaged about 250% a year. The Swiss dinar had no government behind it, and nobody was printing more. By the spring of 2003 one Swiss dinar bought 300 Saddam dinars. That year the new authorities accepted it at 150 when they replaced both. The orphan had beaten the official currency.
 
 ## The India angle
 
 India uses its newest and its oldest forms of money together. It is known for phone payments, and yet its cash keeps growing. At the end of March 2026 the [banknotes in circulation](https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx?Id=1468) were worth ₹41.24 lakh crore, up 11.9% in a year. The ₹500 note alone was 85.5% of that value.
+
+```facts
+₹41.24 lakh cr | banknotes in circulation, March 2026
+85.5% | of that value is ₹500 notes alone
+Under ₹2 | of digital rupee for every ₹10,000 of notes
+```
 
 The digital rupee, often written e₹, is a different thing from UPI. It is the RBI’s own promise in electronic form, a banknote without the paper. Few people have taken to it. The amount in circulation fell over the year from ₹1,016.5 crore to ₹771.7 crore. That is less than ₹2 for every ₹10,000 of notes.
 
