@@ -1,6 +1,6 @@
-# How to add the article of the day
+# How to add the next article
 
-1. `git pull`, then `node tools/build.mjs`. Its last line names the next article: theme, day and title. If an article with today's date (Asia/Kolkata) is already there, stop: today is done.
+1. `git pull`, then `node tools/build.mjs`. Its last line names the next article: theme, day and title. Two articles come out a day, one in the morning and one in the evening, and each run writes one. Count those with today's date (Asia/Kolkata): before 12:00 stop if there is 1, from 12:00 on stop if there are 2. `day` in an article is its place in the theme, 1 to 7, not a calendar day.
 2. Research it on the web: 8 to 15 pages. Open every page that you take a fact from. Prefer official histories, academic papers, statistics offices and serious journalism.
 3. Write `content/reads/<short-name>.md` in the form below.
 4. `node tools/build.mjs`. Mend what it names until it says "Good".
@@ -51,7 +51,7 @@ summary: One or two sentences, up to 220 letters.
 ## Sources
 ```
 
-- 2,800 to 3,800 words. Day 7 is a recap: 1,500 to 2,200 words that tie the week's six articles together, then 12 questions. If an article of the week is missing, recap those that are there.
+- 2,800 to 3,800 words. Day 7 is a recap: 1,500 to 2,200 words that tie the theme's six articles together, then 12 questions. If an article of the theme is missing, recap those that are there.
 - What the app can show: `##`, `###`, paragraphs, `-` and `1.` lists, `**bold**`, `*italic*`, `[text](https://...)`, tables with `|`, and bar charts. No HTML, no pictures.
 - A bar chart, only from sourced numbers. The first line is what it shows, the second its unit and source. `*` marks the bar that matters:
 
