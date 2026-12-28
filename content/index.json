@@ -1,6 +1,6 @@
 {
  "app": 1,
- "updated": "2026-12-27T17:53:08.996Z",
+ "updated": "2026-12-28T00:19:34.578Z",
  "themes": [
   {
    "id": "money",
@@ -94,6 +94,16 @@
   }
  ],
  "reads": [
+  {
+   "id": "how-banks-create-money",
+   "theme": "money",
+   "day": 2,
+   "title": "How banks create money out of a loan",
+   "summary": "When a bank lends, it does not hand over a saver’s money. It types a new deposit into being. How that works, what stops it, and why economists still argue about it.",
+   "date": "2026-12-28",
+   "minutes": 23,
+   "rev": "f0e322c618"
+  },
   {
    "id": "india-1991-crisis",
    "theme": "money",
