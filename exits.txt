@@ -1,0 +1,12 @@
+          timestamp=2026-12-29 07:36:31.441 pid=6385 realUid=99001 packageUid=10192 definingUid=10134 user=0
+          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+          importance=300 pss=0.00 rss=0.00 description=isolated not needed state=empty trace=null
+          timestamp=2026-12-29 07:36:31.439 pid=6357 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=app.knowledge.library reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=62MB rss=182MB description=stop app.knowledge.library due to from pid 6478 state=empty trace=null
+          timestamp=2026-12-29 07:36:01.924 pid=3381 realUid=99000 packageUid=10192 definingUid=10134 user=0
+          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=1 (EXIT_SELF) subreason=17 (ISOLATED NOT NEEDED) status=0
+          importance=300 pss=52MB rss=137MB description=isolated not needed state=empty trace=null
+          timestamp=2026-12-29 07:36:01.862 pid=3235 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=app.knowledge.library reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=400 pss=55MB rss=157MB description=stop app.knowledge.library due to from pid 6281 state=empty trace=null

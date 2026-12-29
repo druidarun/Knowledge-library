@@ -1,0 +1,1 @@
+      topResumedActivity=ActivityRecord{661c52b u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
