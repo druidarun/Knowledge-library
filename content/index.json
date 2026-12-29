@@ -1,6 +1,6 @@
 {
  "app": 4,
- "updated": "2026-12-29T07:21:56.026Z",
+ "updated": "2026-12-29T07:29:31.690Z",
  "themes": [
   {
    "id": "money",
@@ -193,6 +193,26 @@
    "rev": "5262854238"
   },
   {
+   "id": "jk-groups",
+   "theme": "jk-conflict",
+   "day": 2,
+   "title": "The militant groups: who they are and how they work",
+   "summary": "Lashkar, Jaish, Hizbul, TRF: names that change while the networks stay. Where they came from, what they want, how they pay and recruit, and what a car bomb in Delhi showed in 2025.",
+   "date": "2026-12-29",
+   "minutes": 14,
+   "rev": "e80959b91a"
+  },
+  {
+   "id": "jk-insurgency",
+   "theme": "jk-conflict",
+   "day": 1,
+   "title": "How the insurgency began, and what it cost",
+   "summary": "From a kidnapping in 1989 to the lowest violence in decades in 2026. Who took up arms and why, how the Pandits were driven out, and what the long fight did to everyone who lived through it.",
+   "date": "2026-12-29",
+   "minutes": 14,
+   "rev": "76ccf32085"
+  },
+  {
    "id": "jk-land",
    "theme": "jk-land",
    "day": 1,
@@ -211,6 +231,16 @@
    "date": "2026-12-29",
    "minutes": 14,
    "rev": "1cb427e3a1"
+  },
+  {
+   "id": "jk-loc",
+   "theme": "jk-conflict",
+   "day": 3,
+   "title": "The Line of Control: from 1965 to Operation Sindoor",
+   "summary": "About 740 kilometres that are neither border nor peace. Two wars, a glacier, Kargil, a ceasefire that surprised everyone, and four days in May 2025 that changed the rules.",
+   "date": "2026-12-29",
+   "minutes": 14,
+   "rev": "cc0bee163b"
   },
   {
    "id": "jk-people",
