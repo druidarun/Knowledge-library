@@ -1,6 +1,6 @@
 {
  "app": 4,
- "updated": "2026-12-29T07:16:57.220Z",
+ "updated": "2026-12-29T07:21:55.496Z",
  "themes": [
   {
    "id": "money",
@@ -161,6 +161,36 @@
    "date": "2026-12-27",
    "minutes": 18,
    "rev": "b5d5bafd88"
+  },
+  {
+   "id": "jk-1947",
+   "theme": "jk-history",
+   "day": 2,
+   "title": "1947: accession, war and a line on the map",
+   "summary": "Ten weeks in the autumn of 1947 decided what armies and diplomats have argued over ever since. What each side did, what is proven, and what is still disputed.",
+   "date": "2026-12-29",
+   "minutes": 14,
+   "rev": "c888228bda"
+  },
+  {
+   "id": "jk-autonomy",
+   "theme": "jk-history",
+   "day": 3,
+   "title": "Article 370 and the road to 1987",
+   "summary": "A special article was meant to hold Kashmir close to India on its own terms. How it was written, how it was emptied, and how one bad election turned party workers into gunmen.",
+   "date": "2026-12-29",
+   "minutes": 14,
+   "rev": "50a53a54ff"
+  },
+  {
+   "id": "jk-before-1947",
+   "theme": "jk-history",
+   "day": 1,
+   "title": "From Kashmir’s kings to the Dogra state",
+   "summary": "A temple in ruins, a sultan who loved books, and a treaty that sold a valley for 75 lakh rupees. How a Muslim-majority land came to have a Hindu Maharaja in 1947.",
+   "date": "2026-12-29",
+   "minutes": 14,
+   "rev": "5262854238"
   },
   {
    "id": "jk-land",

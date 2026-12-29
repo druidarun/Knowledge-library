@@ -7,7 +7,7 @@ summary: A special article was meant to hold Kashmir close to India on its own t
 ---
 
 ```svg
-A ballot box with a broken lock. Many later commanders of the insurgency had been polling agents in 1987.
+A ballot box with a broken lock. Several later leaders of the insurgency had worked for candidates in 1987.
 <svg viewBox="0 0 360 232">
 <rect x="0" y="0" width="360" height="232" fill="sand"/>
 <path d="M0 134L60 86L112 124L178 74L246 128L300 94L360 130V160H0Z" fill="steel"/>
@@ -136,7 +136,7 @@ In 1987 the Front was credited with about 31% of the votes and 4 of 76 seats.
 </svg>
 ```
 
-In the Amirakadal seat in Srinagar the Front’s candidate was **Mohammad Yusuf Shah**, a teacher and preacher. He was ahead, and then he was arrested. So was his polling agent, **Yasin Malik**. Shah later crossed into Pakistan and took the name **Syed Salahuddin**. He has led the Hizbul Mujahideen ever since. Malik became a commander of the JKLF, the first armed group. He is now serving a life sentence.
+In the Amirakadal seat in Srinagar the Front’s candidate was **Mohammad Yusuf Shah**, a teacher and preacher. He was ahead, and then he was arrested. So was his polling agent, **Yasin Malik**. Shah later crossed into Pakistan and took the name **Syed Salahuddin**. He has led the Hizbul Mujahideen ever since. Malik became a commander of the JKLF, the first armed group. He is now serving a life sentence. Neither had been a man of the gun before. They had pasted posters, argued at tea stalls and counted voters’ slips. A generation of volunteers like them went home from the jails in 1987 with a simple question for the elders who had told them to be patient, and the elders had no answer.
 
 It is hard to find a clearer case anywhere of an election that made its own rebels.
 
