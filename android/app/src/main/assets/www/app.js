@@ -1,135 +1,147 @@
-'use strict';
-{
-// Where new articles come from. Everything that was downloaded stays on the phone
-const FEED = 'https://raw.githubusercontent.com/druidarun/Knowledge-library/main/content/', APP = 2;
-// Some networks block that address. Then the same files come by GitHub's other door
-const DOOR = 'https://api.github.com/repos/druidarun/Knowledge-library/contents/content/';
-const { esc, html, heads, plain, day, READ } = Lib, $ = id => document.getElementById(id), view = $('view');
-$('readcss').textContent = READ;
-let index = { themes: [], reads: [], updated: '' }, texts = {}, prog = {}, status = '', size = 1;
-try { size = +localStorage.getItem('size') || 1; } catch {}
+// The screens around the reading page: Home, Library, a volume, Search, Saved and Settings
+import { S, APP, VERSION, phone, onPhone, theme, mine, md, read, inTheme, all, part, state, left, today, daysBack, streak, setting, sync, start, saveMarks } from './data.js';
+import { icon, sheet, closeSheet, toast, applyLook, hue, tone, lookSheet, hooks } from './ui.js';
+import * as Reader from './reader.js';
+const { esc, day, plain } = Lib, $ = id => document.getElementById(id), view = $('view');
+const flat = {}; // the words of each article, for the search
+const text = r => { const k = r.id + S.texts[r.id].rev; return flat[k] ||= plain(md(r).replace(/^## Sources[^]*/m, '')); };
 
-// ---- the store on the phone ----
-const open = new Promise((ok, no) => { const r = indexedDB.open('library', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
-const run = async (mode, act) => { const d = await open; return new Promise((ok, no) => { const t = d.transaction('kv', mode), r = act(t.objectStore('kv')); t.oncomplete = () => ok(r?.result); t.onerror = t.onabort = () => no(t.error); }); };
-const get = key => run('readonly', s => s.get(key)), put = (key, value) => run('readwrite', s => s.put(value, key));
-const everything = async prefix => { const range = IDBKeyRange.bound(prefix, prefix + '\uffff'), [keys, values] = await Promise.all([run('readonly', s => s.getAllKeys(range)), run('readonly', s => s.getAll(range))]); return Object.fromEntries(keys.map((k, i) => [k.slice(prefix.length), values[i]])); };
+// ---- small parts ----
+const picture = r => `<span class="pic" style="${tone(theme(r.theme))}">${Lib.art(md(r))}</span>`;
+const line = p => `<span class="track"><i style="width:${Math.round(p * 100)}%"></i></span>`;
+const meta = r => { const s = state(r); return s === 'done' ? `<span class="fin">${icon('done')}Finished</span>` : s === 'open' ? `${left(r)} min left` : `${esc(r.minutes)} min read`; };
+const row = r => `<a class="row" href="#r-${esc(r.id)}">${picture(r)}<span class="what"><small>${esc(theme(r.theme)?.title || '')}</small><b>${esc(r.title)}</b><span class="meta">${meta(r)}</span>${state(r) === 'open' ? line(part(r)) : ''}</span></a>`;
+const head = (title, more = '') => `<header class="top"><h1>${title}</h1>${more}</header>`;
+const gear = `<a class="round" href="#settings" aria-label="Settings">${icon('gear')}</a>`;
+const empty = (name, title, words, more = '') => `<div class="empty">${icon(name)}<h2>${title}</h2><p>${words}</p>${more}</div>`;
+const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 
-// ---- what there is ----
-const right = x => x && Array.isArray(x.themes) && Array.isArray(x.reads) && x.themes.every(t => t.id && Array.isArray(t.days)) && x.reads.every(r => /^[a-z0-9-]+$/.test(r.id) && r.rev);
-const theme = id => index.themes.find(t => t.id === id), p = id => prog[id] || {}, md = r => (texts[r.id]?.md || '').replace(/^---\n[^]*?\n---\n/, '');
-const color = t => /^#[0-9a-f]{6}$/i.test(t?.color || '') ? t.color : '#1f4fd8';
-// In the dark the color of a theme is lighter, so that links and bars stay clear
-const hue = t => matchMedia('(prefers-color-scheme:dark)').matches ? '#' + [1, 3, 5].map(i => Math.round(parseInt(color(t).slice(i, i + 2), 16) * .55 + 255 * .45).toString(16).padStart(2, '0')).join('') : color(t);
-const here = () => index.reads.filter(r => texts[r.id]);
-const inTheme = id => here().filter(r => r.theme === id).sort((a, b) => a.day - b.day);
-const all = () => index.themes.flatMap(t => inTheme(t.id));
+// The cover of a volume: its color, its name and a pattern of its own
+const P = [
+  '<circle cx="95" cy="38" r="16"/><circle cx="95" cy="38" r="30"/><circle cx="95" cy="38" r="44"/><circle cx="95" cy="38" r="58"/><circle cx="95" cy="38" r="72"/>',
+  '<path d="M20 84V46a20 20 0 0 1 40 0v38M12 84V46a28 28 0 0 1 56 0v38M4 84V46a36 36 0 0 1 72 0v38M100 84V46a20 20 0 0 1 40 0M92 84V46a28 28 0 0 1 56 0M84 84V46a36 36 0 0 1 72 0"/>',
+  '<path d="M60 84L-10 10M60 84L10-5M60 84L36-10M60 84V-10M60 84L84-10M60 84L110-5M60 84L130 10M60 84L130 36M60 84L-10 36M60 84L130 60M60 84L-10 60"/>',
+  '<path d="M44 20h32v32H44zM52 28h16v16H52zM50 20V-5M60 20V-5M70 20V-5M50 52v40M60 52v40M70 52v40M44 26H-5M44 36H-5M44 46H-5M76 26h50M76 36h50M76 46h50"/>',
+  '<path d="M-5 20C30 20 30 60 60 60S90 20 125 20M-5 32C30 32 30 72 60 72S90 32 125 32M-5 60C30 60 30 20 60 20s30 40 65 40M-5 72C30 72 30 32 60 32s30 40 65 40"/>',
+  '<path d="M8 84V24M18 84V24M28 84V24M50 84V24M60 84V24M70 84V24M92 84V24M102 84V24M112 84V24M2 24h32M44 24h32M86 24h32M-5 14h130M-5 6h130"/>',
+];
+const pattern = t => { const n = S.index.themes.indexOf(t); return `<svg viewBox="0 0 120 84" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${P[(n < 0 ? 0 : n) % P.length]}</svg>`; };
+const doneIn = t => inTheme(t.id).filter(r => state(r) === 'done').length;
+const cover = t => { const here = inTheme(t.id).length, d = doneIn(t); return `<a class="cover" href="#t-${esc(t.id)}" style="${tone(t)}">${pattern(t)}<b>${esc(t.title)}</b><span>${here ? d ? `${d} of ${t.days.length} finished` : `${here} of ${t.days.length} here` : 'Coming soon'}</span></a>`; };
 
 // ---- screens ----
-const item = r => `<li><a href="#r-${esc(r.id)}"><span class="d">Day ${esc(r.day)}</span><span><b>${esc(r.title)}</b><small>${esc(r.minutes)} min read, added ${esc(day(r.date))}</small></span><small>${p(r.id).star ? 'Starred ' : ''}${p(r.id).done ? 'Read' : ''}</small></a></li>`;
-const plan = (t, title, i) => `<li><div><span class="d">Day ${i + 1}</span><span><b>${esc(title)}</b><small>Planned</small></span><span></span></div></li>`;
-function home() {
-  const shelves = []; for (let i = 0; i < index.themes.length; i += 6) shelves.push(index.themes.slice(i, i + 6));
-  const next = all().find(r => !p(r.id).done), stars = all().filter(r => p(r.id).star);
-  return shelves.map(row => `<nav class="shelf">${row.map(t => `<a class="spine" style="--c:${color(t)}" href="#t-${esc(t.id)}"><b>${esc(t.title)}</b><span>${inTheme(t.id).length}/${t.days.length}</span></a>`).join('')}</nav>`).join('') +
-    (next ? `<a class="next" style="--c:${color(theme(next.theme))}" href="#r-${esc(next.id)}"><small>Next to read, ${esc(next.minutes)} min</small><b>${esc(next.title)}</b><span>${esc(next.summary)}</span></a>` : '') +
-    (stars.length ? `<h2>Starred</h2><ul class="list">${stars.map(item).join('')}</ul>` : '') +
-    `<p class="say" id="status">${esc(status)}</p>${index.app > APP ? '<p><a class="button" href="https://github.com/druidarun/Knowledge-library/raw/main/apk/Knowledge-Library.apk">Get the new version of the app</a></p>' : ''}<div class="row"><button data-do="sync">Check for new topics</button></div>`;
-}
-function folder(t) {
-  const mine = inTheme(t.id);
-  return `<div class="top" style="--c:${color(t)}"><h2>${esc(t.title)}</h2><p>${esc(t.blurb)}</p></div><ul class="list">${t.days.map((title, i) => { const r = mine.find(x => +x.day === i + 1); return r ? item(r) : plan(t, title, i); }).join('')}</ul>`;
-}
-function reader(r) {
-  const t = theme(r.theme), list = all(), after = list[list.indexOf(r) + 1], text = md(r);
-  return `<article style="--hue:${hue(t)};--tint:${hue(t)}22"><div class="top" style="--c:${color(t)}"><p><a href="#t-${esc(r.theme)}" style="color:#fff">${esc(t?.title || 'Theme')}</a>, day ${esc(r.day)}</p><h2 style="margin-top:10px">${esc(r.title)}</h2><p>${esc(r.summary)}</p></div>
-  <nav class="contents">${heads(text).map(h => `<a href="#" data-jump="${h.id}">${esc(h.text)}</a>`).join('')}</nav>
-  <div class="row"><button data-size="-1" aria-label="Smaller text">A−</button><button data-size="1" aria-label="Larger text">A+</button><button data-flag="star" aria-pressed="${!!p(r.id).star}">Star</button></div>
-  <div id="body" class="read" style="font-size:${size}em">${html(text)}</div>
-  <div class="row"><button data-flag="done" class="${p(r.id).done ? '' : 'main'}" aria-pressed="${!!p(r.id).done}">${p(r.id).done ? 'Read' : 'Mark as read'}</button></div>
-  <label for="note">My notes</label><textarea id="note" placeholder="What would you say about this in two minutes?">${esc(p(r.id).note)}</textarea><p class="say" id="saved">Notes stay on this phone.</p>
-  ${after ? `<a class="next" style="--c:${color(theme(after.theme))}" href="#r-${esc(after.id)}"><small>Next</small><b>${esc(after.title)}</b></a>` : ''}</article>`;
-}
-function found(text) {
-  const words = text.toLowerCase().split(/\s+/).filter(Boolean), out = [];
-  for (const r of all()) {
-    const body = plain(md(r)), low = [r.title, r.summary, theme(r.theme)?.title, p(r.id).note, body].join(' ').toLowerCase();
-    if (!words.every(w => low.includes(w))) continue;
-    const at = Math.max(0, body.toLowerCase().indexOf(words[0])), from = Math.max(0, body.lastIndexOf(' ', Math.max(0, at - 60)));
-    // Marks the words before the text is escaped: \u0001 and \u0002 stand for the tags
-    let bit = body.slice(from, from + 190).trim();
-    for (const w of words) if (w.length > 1) bit = bit.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '\u0001$&\u0002');
-    out.push(`<li><a href="#r-${esc(r.id)}"><span class="d">Day ${esc(r.day)}</span><span><b>${esc(r.title)}</b><small>${from ? '… ' : ''}${esc(bit).replace(/\u0001/g, '<mark>').replace(/\u0002/g, '</mark>')} …</small></span><span></span></a></li>`);
-  }
-  for (const t of index.themes) t.days.forEach((title, i) => { if (!inTheme(t.id).some(r => +r.day === i + 1) && words.every(w => (title + ' ' + t.title).toLowerCase().includes(w))) out.push(plan(t, title, i)); });
-  return out.length ? `<ul class="list">${out.join('')}</ul>` : '<p class="say">No topic has those words. Try one word, or a shorter one.</p>';
-}
-
-const route = () => location.hash.slice(1), current = () => route().startsWith('r-') ? here().find(r => r.id === route().slice(2)) : null;
-let shown = ''; const places = {};
-// keep: new data came. An open article is then never drawn anew under a person who reads or types
-function draw(keep) {
-  const text = $('q').value.trim(), h = route(), r = current(), t = h.startsWith('t-') && theme(h.slice(2)), key = text ? 'q' : r ? h : t ? h : 'home';
-  $('count').textContent = `${here().length} of ${index.themes.reduce((n, x) => n + x.days.length, 0)} topics here, ${here().filter(x => p(x.id).done).length} read`;
-  if (keep && r && !text && key === shown) return;
-  if (key !== shown) places[shown] = scrollY;
-  view.innerHTML = text ? found(text) : r ? reader(r) : t ? folder(t) : home();
-  if (key !== shown && !text) scrollTo(0, places[key] || 0);
-  shown = key;
-}
-
-// ---- marks and notes ----
-const change = async (id, more) => { prog[id] = { ...p(id), ...more }; await put('mine:' + id, prog[id]); };
-let wait, pending = null;
-const flush = () => { clearTimeout(wait); if (!pending) return; const [id, note] = pending; pending = null; change(id, { note }).then(() => { if ($('saved')) $('saved').textContent = 'Saved on this phone.'; }, () => { if ($('saved')) $('saved').textContent = 'That could not be saved. Is the phone’s storage full?'; }); };
-view.addEventListener('input', e => { if (e.target.id !== 'note' || !current()) return; pending = [current().id, e.target.value]; $('saved').textContent = 'Saving'; clearTimeout(wait); wait = setTimeout(flush, 600); });
-view.addEventListener('focusout', flush);
-view.addEventListener('click', e => {
-  const jump = e.target.closest('[data-jump]'); if (jump) { e.preventDefault(); $(jump.dataset.jump)?.scrollIntoView(); return; }
-  const b = e.target.closest('button'), r = current(); if (!b) return;
-  if (b.dataset.do === 'sync') sync(true);
-  if (b.dataset.flag && r) { const f = b.dataset.flag, on = !p(r.id)[f]; change(r.id, { [f]: on }); b.setAttribute('aria-pressed', on); if (f === 'done') { b.textContent = on ? 'Read' : 'Mark as read'; b.className = on ? '' : 'main'; } draw(true); }
-  if (b.dataset.size) { size = Math.min(1.6, Math.max(.8, +(size + .1 * b.dataset.size).toFixed(2))); $('body').style.fontSize = size + 'em'; try { localStorage.setItem('size', size); } catch {} }
-});
-$('q').addEventListener('input', () => draw());
-addEventListener('hashchange', () => { flush(); $('q').value = ''; draw(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); else sync(); });
-
-// ---- new articles ----
-const load = async (url, kind, head) => { const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000); try { const r = await fetch(url, { cache: 'no-store', signal: stop.signal, headers: head || {} }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r[kind](); } finally { clearTimeout(t); } };
-let door = false; // true: the first address failed, so the other one is asked at once
-const fromFeed = async (path, mark, kind) => {
-  if (!door) try { return await load(`${FEED}${path}?v=${encodeURIComponent(mark)}`, kind); } catch { door = true; }
-  try { return await load(`${DOOR}${path}?ref=main`, kind, { Accept: 'application/vnd.github.raw+json' }); } catch (e) { door = false; throw e; }
+let filter = 'all', shelf = 'marks', query = '';
+const screens = {
+  home() {
+    const list = all(), going = list.filter(r => state(r) === 'open').sort((a, b) => (mine(b.id).at || 0) - (mine(a.id).at || 0)), fresh = list.filter(r => state(r) === 'new'), newest = [...fresh].sort((a, b) => b.date.localeCompare(a.date) || b.day - a.day);
+    const main = going[0] || fresh[0], rest = [...going.slice(1, 3), ...newest].filter(r => r !== main).slice(0, 4);
+    const week = Array.from({ length: 7 }, (_, i) => daysBack(6 - i)), mins = week.map(d => Math.round((S.days[today(d)] || 0) / 60)), high = Math.max(10, ...mins), sum = mins.reduce((a, b) => a + b, 0), run = streak();
+    return `${head('Knowledge Library', gear)}
+    ${S.index.app > APP ? `<a class="news" href="https://github.com/druidarun/Knowledge-library/raw/main/apk/Knowledge-Library.apk"><b>A new version of the app is ready</b><span>Download it, then tap Update. Everything you saved stays.</span></a>` : ''}
+    ${main ? `<a class="hero" href="#r-${esc(main.id)}">${picture(main)}<span class="in"><small>${going[0] ? 'Continue reading' : 'Read next'}</small><b>${esc(main.title)}</b><span class="sum">${esc(main.summary)}</span>${going[0] ? line(part(main)) : ''}<span class="meta"><span>${esc(theme(main.theme)?.title || '')}</span><span>${meta(main)}</span></span></span></a>` : list.length ? empty('done', 'You have read everything', 'The next article comes at 4 in the morning or 4 in the afternoon.') : empty('library', 'No articles yet', 'Connect to the internet once, and they will be kept on this phone.')}
+    ${rest.length ? `<section><h2>${going.length > 1 ? 'Also waiting' : 'New for you'}</h2>${rest.map(row).join('')}</section>` : ''}
+    <section><h2>Volumes</h2><div class="strip">${S.index.themes.map(cover).join('')}</div></section>
+    ${sum ? `<section><h2>This week</h2><div class="week"><div class="days" role="img" aria-label="${sum} minutes of reading in 7 days">${week.map((d, i) => `<span${i === 6 ? ' class="on"' : ''}><i style="height:${mins[i] ? Math.max(6, mins[i] / high * 100) : 0}%"></i><em>${d.toLocaleDateString('en-IN', { weekday: 'narrow' })}</em></span>`).join('')}</div>
+    <p><b>${sum}</b> ${sum === 1 ? 'minute' : 'minutes'} read</p><p><b>${run}</b> ${run === 1 ? 'day' : 'days'} in a row</p></div></section>` : ''}
+    <p class="status"><span id="status">${esc(S.status)}</span><button data-go="sync">Check now</button></p>`;
+  },
+  library() {
+    const kinds = [['all', 'All'], ['new', 'Unread'], ['open', 'Reading'], ['done', 'Finished']], list = all().filter(r => state(r) === filter);
+    return `${head('Library')}<div class="chips" role="group" aria-label="Show">${kinds.map(([k, n]) => `<button data-filter="${k}" aria-pressed="${k === filter}">${n}${k === 'all' ? '' : ` <small>${all().filter(r => state(r) === k).length}</small>`}</button>`).join('')}</div>
+    ${filter === 'all' ? `<div class="covers">${S.index.themes.map(cover).join('')}</div>` : list.length ? list.map(row).join('') : { new: empty('done', 'Nothing unread', 'New articles come at 4 in the morning and 4 in the afternoon.'), open: empty('library', 'Nothing in progress', 'An article you have started waits for you here.'), done: empty('check', 'Nothing finished yet', 'When you reach the end of an article, it is kept here.') }[filter]}`;
+  },
+  volume(id) {
+    const t = theme(id); if (!t) return screens.library(); const here = inTheme(id), next = here.find(r => state(r) === 'open') || here.find(r => state(r) === 'new'), mins = here.reduce((n, r) => n + r.minutes, 0);
+    return `<div style="${tone(t)}"><div class="vol">${pattern(t)}<button class="round" data-go="back" aria-label="Back">${icon('back')}</button><h1>${esc(t.title)}</h1><p>${esc(t.blurb)}</p><p class="nums">${here.length} of ${t.days.length} here${mins ? `, ${mins} min` : ''}${doneIn(t) ? `, ${doneIn(t)} finished` : ''}</p></div>
+    ${next ? `<a class="wide strong" href="#r-${esc(next.id)}">${state(next) === 'open' ? 'Continue' : doneIn(t) ? 'Read the next one' : 'Start reading'}</a>` : ''}
+    <ol class="chapters">${t.days.map((title, i) => { const r = here.find(x => x.day === i + 1); return `<li>${r ? `<a class="row" href="#r-${esc(r.id)}"><span class="no">${i + 1}</span><span class="what"><b>${esc(r.title)}</b><span class="meta">${meta(r)}</span>${state(r) === 'open' ? line(part(r)) : ''}</span>${picture(r)}</a>` : `<div class="row soon"><span class="no">${i + 1}</span><span class="what"><b>${esc(title)}</b><span class="meta">Not written yet</span></span></div>`}</li>`; }).join('')}</ol></div>`;
+  },
+  search() {
+    return `<div class="top seek"><label class="field">${icon('search')}<input id="q" type="search" placeholder="Search every article" aria-label="Search every article" value="${esc(query)}" autocomplete="off" enterkeyhint="search"></label></div><div id="found">${found()}</div>`;
+  },
+  saved() {
+    const list = all(), marks = list.flatMap(r => (S.marks[r.id] || []).map(h => ({ r, h }))), books = list.flatMap(r => (mine(r.id).books || []).map((b, n) => ({ r, b, n }))), notes = list.filter(r => mine(r.id).note), favs = list.filter(r => mine(r.id).star);
+    const kinds = [['marks', 'Highlights', marks], ['books', 'Bookmarks', books], ['notes', 'Notes', notes], ['favs', 'Favourites', favs]], group = (r, inside) => `<section class="set"><h2 style="${tone(theme(r.theme))}">${esc(r.title)}</h2>${inside}</section>`, by = (rows, one) => list.filter(r => rows.some(x => x.r === r)).map(r => group(r, rows.filter(x => x.r === r).map(one).join(''))).join('');
+    return `${head('Saved', marks.length + notes.length ? `<button class="round" data-go="share" aria-label="Share all highlights and notes">${icon('share')}</button>` : '')}<div class="chips" role="group" aria-label="Show">${kinds.map(([k, n, l]) => `<button data-shelf="${k}" aria-pressed="${k === shelf}">${n} <small>${l.length}</small></button>`).join('')}</div>
+    ${shelf === 'marks' ? marks.length ? by(marks, ({ r, h }) => `<a class="q ${h.color}" href="#r-${esc(r.id)}" data-at="${h.a},${h.b - h.a}">${esc(h.text)}${h.note ? `<span>${esc(h.note)}</span>` : ''}</a>`) : empty('pen', 'No highlights yet', 'While you read, press and hold a word, then choose a colour.') : ''}
+    ${shelf === 'books' ? books.length ? by(books, ({ r, b, n }) => `<a class="book" href="#r-${esc(r.id)}" data-book="${n}">${icon('bookmarked')}<span>${esc(b.text)}<small>${Math.round((b.p || 0) * 100)}%</small></span></a>`) : empty('bookmark', 'No bookmarks yet', 'Tap the ribbon at the top of an article to keep your place.') : ''}
+    ${shelf === 'notes' ? notes.length ? notes.map(r => group(r, `<a class="q" href="#r-${esc(r.id)}">${esc(mine(r.id).note)}</a>`)).join('') : empty('note', 'No notes yet', 'At the end of an article you can write what you would say about it.') : ''}
+    ${shelf === 'favs' ? favs.length ? favs.map(row).join('') : empty('heart', 'No favourites yet', 'Open the contents of an article, and add it to your favourites.') : ''}`;
+  },
+  settings() {
+    const s = S.set, sw = (k, t, sub) => `<label class="switch"><span>${t}${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" data-on="${k}"${s[k] ? ' checked' : ''}><i></i></label>`;
+    return `<header class="top"><button class="round" data-go="back" aria-label="Back">${icon('back')}</button><h1>Settings</h1></header>
+    <section><h2>Reading</h2><button class="line" data-go="look"><span>Page, font and text size<small>Warm white, sepia, dark, and more</small></span>${icon('next')}</button>${onPhone ? sw('awake', 'Keep the screen on while I read') : ''}</section>
+    <section><h2>Articles</h2><div class="line"><span>${plural(all().length, 'article')} on this phone<small id="status">${esc(S.status || 'They open without internet')}</small></span><button class="small" data-go="sync">Check now</button></div><p class="hint">A new one comes at about 4 in the morning and 4 in the afternoon. It downloads when you open the app.</p></section>
+    <section><h2>My highlights and notes</h2><button class="line" data-go="share"><span>Share them as text<small>To keep a copy, or to send to yourself</small></span>${icon('share')}</button></section>
+    <section><h2>About</h2><div class="line"><span>Knowledge Library<small>Version ${VERSION}</small></span></div></section>`;
+  },
 };
-const tell = text => { status = text; if ($('status')) $('status').textContent = text; };
-let last = 0, busy = false;
-async function sync(asked) {
-  if (busy || (!asked && Date.now() - last < 15 * 6e4)) return;
-  busy = true; tell('Looking for new topics');
-  try {
-    const fresh = await fromFeed('index.json', Date.now(), 'json');
-    if (!right(fresh)) throw new Error('form');
-    let came = 0, missed = 0;
-    for (const r of fresh.reads) {
-      if (texts[r.id]?.rev === r.rev) continue;
-      try { const text = await fromFeed(`reads/${r.id}.md`, r.rev, 'text'); texts[r.id] = { rev: r.rev, md: text }; await put('text:' + r.id, texts[r.id]); came++; tell(`Downloading: ${came} new`); } catch { missed++; }
-    }
-    index = fresh; await put('index', fresh); last = Date.now();
-    const now = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-    tell(missed ? `${missed} new ${missed === 1 ? 'topic' : 'topics'} could not be downloaded yet. Try again with a better connection.` : came ? `${came} new ${came === 1 ? 'topic' : 'topics'} downloaded at ${now}.` : `Up to date at ${now}.`);
-  } catch { tell('No connection to the library. Everything on this phone still opens.'); }
-  busy = false; draw(true);
+function found() {
+  const q = query.trim(), low = q.toLowerCase(), list = all();
+  if (q.length < 2) return `${S.set.recent?.length ? `<section><h2>Recent searches</h2><div class="chips wrap">${S.set.recent.map(x => `<button data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div></section>` : ''}<section><h2>Volumes</h2>${S.index.themes.map(t => `<a class="line" href="#t-${esc(t.id)}" style="${tone(t)}"><i class="dot"></i><span>${esc(t.title)}</span>${icon('next')}</a>`).join('')}</section>`;
+  const hits = list.map(r => { const x = text(r), l = x.toLowerCase(), at = l.indexOf(low), n = at < 0 ? 0 : l.split(low).length - 1, inTitle = r.title.toLowerCase().includes(low); return { r, x, at, n, score: (inTitle ? 1000 : 0) + n }; }).filter(h => h.score).sort((a, b) => b.score - a.score);
+  const planned = S.index.themes.flatMap(t => t.days.map((d, i) => ({ t, d, i }))).filter(x => x.d.toLowerCase().includes(low) && !inTheme(x.t.id).some(r => r.day === x.i + 1));
+  const bold = s => { const i = s.toLowerCase().indexOf(low); return i < 0 ? esc(s) : esc(s.slice(0, i)) + `<mark>${esc(s.slice(i, i + q.length))}</mark>` + esc(s.slice(i + q.length)); };
+  const cut = h => { if (h.at < 0) return esc(h.r.summary); let a = Math.max(0, h.at - 60), b = Math.min(h.x.length, h.at + q.length + 110); if (a) a = h.x.indexOf(' ', a) + 1; b = b < h.x.length ? h.x.lastIndexOf(' ', b) : b; return (a ? '… ' : '') + bold(h.x.slice(a, Math.max(b, h.at + q.length))) + ' …'; };
+  if (!hits.length && !planned.length) return empty('search', 'Nothing found', `No article has “${esc(q)}”. Try one word, or a shorter one.`);
+  return hits.map(h => `<a class="hit" href="#r-${esc(h.r.id)}" data-find="${h.at < 0 ? '' : esc(q)}" style="${tone(theme(h.r.theme))}"><b>${bold(h.r.title)}</b><p>${cut(h)}</p><small>${esc(theme(h.r.theme)?.title || '')}</small></a>`).join('') + (planned.length ? `<section><h2>Still to come</h2>${planned.map(x => `<a class="line" href="#t-${esc(x.t.id)}"><span>${bold(x.d)}<small>${esc(x.t.title)}</small></span></a>`).join('')}</section>` : '');
 }
 
-(async () => {
-  // The articles that came inside the app, then those that were downloaded: the newer list counts
-  const inside = await load('../index.json', 'json').catch(() => null);
-  let kept = null, saved = {};
-  try { [kept, saved, prog] = await Promise.all([get('index'), everything('text:'), everything('mine:')]); } catch { status = 'This phone could not open its saved topics.'; }
-  if (right(inside)) { index = inside; for (const r of inside.reads) if (saved[r.id]?.rev !== r.rev) { const text = await load(`../reads/${r.id}.md`, 'text').catch(() => ''); if (text) texts[r.id] = { rev: r.rev, md: text }; } }
-  if (right(kept) && kept.updated >= index.updated) index = kept;
-  texts = { ...texts, ...saved };
-  draw(); sync();
-})();
+// ---- moving between the screens. The way back is a list: Home, then what was opened after it ----
+const TABS = ['home', 'library', 'search', 'saved'];
+let way = ['home'], places = {}, shown = '', target;
+const here = () => way.at(-1);
+const name = h => /^(r-[a-z0-9-]+|t-[a-z0-9-]+|home|library|search|saved|settings)$/.test(h) ? h : 'home';
+function show() {
+  const h = here(), reading = h.startsWith('r-') && read(h.slice(2)), under = reading ? way.at(-2) || 'home' : h.startsWith('r-') ? 'home' : h;
+  if (shown && !Reader.isOpen()) places[shown] = scrollY;
+  if (reading) { const go = target; target = undefined; Reader.openArticle(reading, go); if (go?.find) Reader.findFor(go.find); return; }
+  if (Reader.isOpen()) Reader.leave();
+  view.innerHTML = under.startsWith('t-') ? screens.volume(under.slice(2)) : screens[under](); shown = under;
+  const tab = under.startsWith('t-') ? 'library' : under === 'settings' ? 'home' : under; $('tabs').querySelectorAll('a').forEach(a => { if (a.hash === '#' + tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  scrollTo(0, places[under] || 0);
 }
+const again = () => { if (!Reader.isOpen() && shown && !(shown === 'search' && document.activeElement?.id === 'q')) { places[shown] = scrollY; show(); } };
+let mine_ = false; // true: this change of the address is our own step back
+addEventListener('hashchange', () => {
+  const h = name(location.hash.slice(1)); if (mine_) { mine_ = false; return; } if (h === here()) return;
+  if (TABS.includes(h)) { if (way.at(-1) !== h) places[h] = 0; way = h === 'home' ? ['home'] : ['home', h]; } else if (h.startsWith('r-') && here().startsWith('r-')) way[way.length - 1] = h; else { places[h] = 0; way.push(h); }
+  closeSheet(); show();
+});
+// The phone's back key comes here. false: there is nothing to go back to, so the app closes
+function back() {
+  if (closeSheet()) return true; if (Reader.isOpen() && Reader.back()) return true;
+  if (way.length < 2) return false; way.pop(); mine_ = true; location.replace('#' + here()); show(); return true;
+}
+
+// ---- taps ----
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#r-"]'); if (a) { const d = a.dataset; target = d.at ? { offset: +d.at.split(',')[0], len: +d.at.split(',')[1] } : d.find ? { find: d.find } : d.book ? { pos: mine(a.hash.slice(3)).books[+d.book] } : undefined; if (d.find) remember(); }
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.go === 'back') back(); if (d.go === 'sync') look(true); if (d.go === 'look') lookSheet(true); if (d.go === 'share') shareAll();
+  if (d.filter) { filter = d.filter; show(); } if (d.shelf) { shelf = d.shelf; show(); } if (d.q) { query = d.q; show(); }
+});
+const remember = () => { const q = query.trim(); if (q.length > 1) setting({ recent: [q, ...(S.set.recent || []).filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6) }); };
+view.addEventListener('input', e => { if (e.target.id === 'q') { query = e.target.value; $('found').innerHTML = found(); } });
+view.addEventListener('keydown', e => { if (e.target.id === 'q' && e.key === 'Enter') { remember(); e.target.blur(); } });
+view.addEventListener('change', e => { const k = e.target.dataset.on; if (k) setting({ [k]: e.target.checked }); });
+function shareAll() {
+  const out = all().map(r => { const h = (S.marks[r.id] || []).map(x => `“${x.text}”${x.note ? `\n   My note: ${x.note}` : ''}`), n = mine(r.id).note; return h.length || n ? `${r.title}\n\n${[...h, n ? `My note on the article: ${n}` : ''].filter(Boolean).join('\n\n')}` : ''; }).filter(Boolean).join('\n\n----\n\n');
+  if (!out) return toast('No highlights or notes to share yet'); if (onPhone) phone('share', out); else navigator.clipboard?.writeText(out).then(() => toast('Copied'));
+}
+
+// ---- start ----
+const tell = () => { const p = $('status'); if (p) p.textContent = S.status; };
+const look = async asked => { const n = await sync(asked, tell); if (n || asked) { again(); if (asked) toast(S.status); } };
+hooks.look = apply => { if (Reader.isOpen()) Reader.refit(apply); else apply(); };
+hooks.drawn = () => { if (!Reader.isOpen()) show(); };
+globalThis.KL = { back, heard: Reader.heard, night: on => { S.night = on; if (S.set.auto) { hooks.look(applyLook); again(); } }, awake: () => look(false) };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { look(false); again(); } });
+addEventListener('online', () => look(false));
+const css = document.createElement('style'); css.textContent = Lib.READ; document.head.prepend(css);
+document.querySelectorAll('[data-i]').forEach(e => e.insertAdjacentHTML('afterbegin', icon(e.dataset.i)));
+$('leave').addEventListener('click', back);
+await start(); applyLook();
+{ const h = name(location.hash.slice(1)); if (h !== 'home') way = h.startsWith('t-') ? ['home', 'library', h] : ['home', h]; }
+show(); document.body.classList.add('ready'); look(false);

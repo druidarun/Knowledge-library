@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import '../android/app/src/main/assets/www/core.js';
-const DIR = new URL('../content/', import.meta.url), APP = 2; // APP: the newest version of the app itself
+const DIR = new URL('../content/', import.meta.url), APP = 3; // APP: the newest version of the app itself
 const { themes } = JSON.parse(fs.readFileSync(new URL('themes.json', DIR), 'utf8')), wrong = [], reads = [], places = new Map();
 themes.forEach(t => { if (!/^[a-z0-9-]+$/.test(t.id) || !/^#[0-9a-f]{6}$/i.test(t.color) || !t.title || !t.blurb || t.days?.length !== 7) wrong.push(`themes.json: ${t.id || '?'} needs id, color (#rrggbb), title, blurb and 7 days`); });
 for (const file of fs.readdirSync(new URL('reads/', DIR)).filter(f => f.endsWith('.md')).sort()) {
