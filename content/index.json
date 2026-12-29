@@ -1,6 +1,6 @@
 {
  "app": 4,
- "updated": "2026-12-29T07:29:32.551Z",
+ "updated": "2026-12-29T07:30:54.053Z",
  "themes": [
   {
    "id": "money",
@@ -173,6 +173,16 @@
    "rev": "c888228bda"
   },
   {
+   "id": "jk-august-2019",
+   "theme": "jk-government",
+   "day": 1,
+   "title": "August 2019: the end of special status",
+   "summary": "In two days a state became two union territories and its special article fell silent. How it was done in law, what changed on the ground, what the Supreme Court said, and what is still owed.",
+   "date": "2026-12-29",
+   "minutes": 14,
+   "rev": "ac84804155"
+  },
+  {
    "id": "jk-autonomy",
    "theme": "jk-history",
    "day": 3,
@@ -200,7 +210,7 @@
    "summary": "Lashkar, Jaish, Hizbul, TRF: names that change while the networks stay. Where they came from, what they want, how they pay and recruit, and what a car bomb in Delhi showed in 2025.",
    "date": "2026-12-29",
    "minutes": 14,
-   "rev": "e80959b91a"
+   "rev": "1b547b363b"
   },
   {
    "id": "jk-insurgency",
@@ -210,7 +220,7 @@
    "summary": "From a kidnapping in 1989 to the lowest violence in decades in 2026. Who took up arms and why, how the Pandits were driven out, and what the long fight did to everyone who lived through it.",
    "date": "2026-12-29",
    "minutes": 14,
-   "rev": "76ccf32085"
+   "rev": "ce0765c458"
   },
   {
    "id": "jk-land",
@@ -243,6 +253,16 @@
    "rev": "cc0bee163b"
   },
   {
+   "id": "jk-parties",
+   "theme": "jk-government",
+   "day": 3,
+   "title": "Parties, loyalties and what people want",
+   "summary": "Votes and surveys say more about Kashmir than slogans do. Who the parties are, how each region voted, what became of the separatists, what polls found, and what is happening across the line.",
+   "date": "2026-12-29",
+   "minutes": 14,
+   "rev": "84b0b9ab60"
+  },
+  {
    "id": "jk-people",
    "theme": "jk-land",
    "day": 2,
@@ -250,7 +270,17 @@
    "summary": "“Kashmiri” is one identity among many in J&K. Meet the Dogras, Gujjars, Bakarwals, Paharis, Pandits, Shias and Sikhs, and see why nobody here can be read from one label.",
    "date": "2026-12-29",
    "minutes": 14,
-   "rev": "7e6d4dd183"
+   "rev": "db80691215"
+  },
+  {
+   "id": "jk-who-runs",
+   "theme": "jk-government",
+   "day": 2,
+   "title": "Who runs J&K today",
+   "summary": "An elected chief minister, a lieutenant governor who holds the police, soldiers with special powers, and judges in between. Who decides what, and what a citizen can expect from each.",
+   "date": "2026-12-29",
+   "minutes": 14,
+   "rev": "95b6f4db9d"
   },
   {
    "id": "what-money-is",

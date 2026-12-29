@@ -172,7 +172,7 @@ When all lines fall in one place, two camps face each other. When they cross, ev
 </svg>
 ```
 
-Village life adds its own ties. In the hill districts families of two faiths often share a caste name, a well, a shop on credit and a school bench. When militants pulled Hindu passengers from buses or shot labourers in these hills, it was usually Muslim neighbours who carried the wounded and sat with the families. The reverse has also happened after mob violence. Local peace committees, old men with no formal power, have probably prevented more trouble than any order ever did. They work because everyone in them will still be living there next year.
+Village life adds its own ties. In the hill districts families of two faiths often share a caste name, a well, a shop on credit and a school bench. When militants pulled Hindu passengers from buses or shot labourers in these hills, Muslim neighbours often carried the wounded and sat with the families. The reverse has also happened after mob violence. Local peace committees, old men with no formal power, have probably prevented more trouble than any order ever did. They work because everyone in them will still be living there next year.
 
 ```idea
 A label tells you what a person has lived through. It does not tell you what that person thinks.

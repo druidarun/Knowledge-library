@@ -178,7 +178,7 @@ Nearly every family in the Valley has a name it does not mention at first. The k
 
 ### Who actually died
 
-It is worth pausing on one more number. Around a third of the dead in the official count were civilians. They were shopkeepers caught between two rifles, a bride’s party at a checkpoint, a councillor who stood for election, an informer or a man wrongly taken for one, a child with a toy gun. The police of J&K alone have lost well over 1,600 men and women. Most of them were Kashmiri Muslims killed by militants, often at home on leave, or on the way to Friday prayers. In a village cemetery a policeman and a militant may lie in the same row. They may have been cousins.
+It is worth pausing on one more number. Around a third of the dead in the official count were civilians. They were shopkeepers caught between two rifles, a bride’s party at a checkpoint, a councillor who stood for election, an informer or a man wrongly taken for one, a schoolboy on his way home. The police of J&K alone have lost well over 1,600 men and women. Most of them were Kashmiri Muslims killed by militants, often at home on leave, or on the way to Friday prayers. In a village cemetery a policeman and a militant may lie in the same row. They may have been cousins.
 
 ## Where the experts disagree
 
