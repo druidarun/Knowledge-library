@@ -18,7 +18,7 @@ tap 400 2200; shot 09-library
 adb shell input keyevent 4; sleep 2; adb shell input keyevent 4; sleep 2; adb shell dumpsys activity activities | grep -m1 topResumedActivity > out/after-back.txt
 adb shell am force-stop $APP; adb shell svc wifi disable; adb shell svc data disable; sleep 5
 # Some starts with no internet. alive: the app is still in front after 20 s. Android's own reason stands beside each end
-adb logcat -d | grep -E "chromium|TextToSpeech|AndroidRuntime|FATAL" | tail -80 > out/words.txt
+adb logcat -d | grep -E "KnowledgeVoice|app.knowledge|AndroidRuntime|FATAL" | tail -80 > out/words.txt
 adb logcat -c
 for n in 1 2; do
   adb shell am force-stop $APP; sleep 2; adb shell am start -W -n $APP/.MainActivity > /dev/null; sleep 20

@@ -24,7 +24,7 @@ export const tone = t => `--hue:${hue(t)};--tint:${tint(t)};--own:${color(t)}`;
 export function applyLook() {
   const p = page(), r = document.documentElement;
   for (const k of ['bg', 'ink', 'mute', 'line', 'soft', 'card']) r.style.setProperty('--' + k, p[k]);
-  r.style.setProperty('--hue', p.ink); r.style.setProperty('--tint', p.card); r.style.setProperty('--face', (FACES[S.set.font] || FACES.gelasio)[1]);
+  r.style.setProperty('--now', mix(p.bg, '#f0b95a', p.dark ? .26 : .3)); r.style.setProperty('--hue', p.ink); r.style.setProperty('--tint', p.card); r.style.setProperty('--face', (FACES[S.set.font] || FACES.gelasio)[1]);
   r.style.colorScheme = p.dark ? 'dark' : 'light'; r.classList.toggle('dark', !!p.dark);
   phone('look', p.bg, !p.dark); phone('brightness', S.set.bright);
 }

@@ -262,6 +262,7 @@ export function heard(kind, value) {
   const s = S.speaking; if (!s) return;
   if (kind === 'block') { s.at = value; mark(); }
   if (kind === 'end') hush();
+  if (kind === 'error') { s.on = false; player(); toast('The phone’s voice could not read this. Try again, or look at Text-to-speech in the phone’s Settings.'); }
   if (kind === 'stopped') { s.on = false; player(); }
   if (kind === 'fail') { hush(); toast('This phone has no English voice yet. Add one in Settings, under Text-to-speech.'); }
 }
