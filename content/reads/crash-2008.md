@@ -362,7 +362,7 @@ Ball holds that the decision was really made by the Treasury secretary, Henry Pa
 
 The two sides point to different cures. If bad lending to weak borrowers was the cause, stricter checks are enough. If shared optimism was the cause, checks on income will not catch the next one.
 
-**Wall Street or Washington?** The official inquiry in America, reporting in 2011, concluded that the crisis [was avoidable](https://fcic.law.stanford.edu/report/conclusions). It blamed failures of regulation, and reckless borrowing both on Wall Street and in households. Four of its ten members refused to sign. Peter Wallison, in his own dissent, put the blame mainly on government policy that pushed lenders to widen home ownership. Three others called it a mix of many causes, and pointed out that Europe had housing bubbles too, under different rules.
+**Wall Street or Washington?** The official inquiry in America concluded that the crisis [was avoidable](https://fcic.law.stanford.edu/report/conclusions). It blamed failures of regulation, and reckless borrowing both on Wall Street and in households. Four of its members dissented. Peter Wallison, in his own dissent, put the blame mainly on government policy that pushed lenders to widen home ownership. Three others called it a mix of many causes, and pointed out that Europe had housing bubbles too, under different rules.
 
 ## Common misconceptions
 
@@ -416,4 +416,4 @@ The two sides point to different cures. If bad lending to weak borrowers was the
 - BloombergQuint, [A New Governor And His Trial By Fire](https://www.bloombergquint.com/lehman-financial-crisis/the-global-financial-crisis-a-new-governor-and-his-trial-by-fire)
 - Business Today, [ICICI: Victim of perception](https://www.businesstoday.in/magazine/cover-story/story/icici-victim-of-perception-127021-2008-10-31) and [Sense of rumour](https://businesstoday.in/magazine/cover-story/story/sense-of-rumour-128107-2008-10-16), October 2008
 
-Background knowledge that was not checked on a page for this article: how loans were lent and sold in the older and newer ways, the account of the Lehman weekend, the general reasons for deposit insurance, the views of Mian and Sufi, what the dissenting members of the inquiry argued and how many they were, the year of its report, the nature of AIG’s business, and the book. Bernanke’s position is given as Ball reports it. The example of the firm with ₹5, and the bond that raises ₹80, are invented to show the idea.
+Background knowledge that was not checked on a page for this article: how loans were lent and sold in the older and newer ways, the account of the Lehman weekend, the general reasons for deposit insurance, the views of Mian and Sufi, what the dissenting members of the inquiry argued, the nature of AIG’s business, and the book. Bernanke’s position is given as Ball reports it. The example of the firm with ₹5, and the bond that raises ₹80, are invented to show the idea.
