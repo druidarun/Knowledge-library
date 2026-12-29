@@ -1,6 +1,6 @@
 {
  "app": 4,
- "updated": "2026-12-29T10:09:52.090Z",
+ "updated": "2026-12-29T22:13:59.051Z",
  "themes": [
   {
    "id": "money",
@@ -142,6 +142,16 @@
   }
  ],
  "reads": [
+  {
+   "id": "crash-2008",
+   "theme": "money",
+   "day": 6,
+   "title": "The 2008 crash, step by step",
+   "summary": "American home loans were a small part of world finance. How they still froze banks from New York to Mumbai, who was rescued, and what the rescue really cost.",
+   "date": "2026-12-30",
+   "minutes": 21,
+   "rev": "7bf56d6bdb"
+  },
   {
    "id": "dollar-rules",
    "theme": "money",
