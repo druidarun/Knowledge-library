@@ -35,7 +35,7 @@ const shelves = list => { const n = innerWidth >= 600 ? 10 : list.length < 6 ? 5
 let filter = 'all', kept = 'marks', query = '';
 const screens = {
   home() {
-    const list = all(), going = list.filter(r => state(r) === 'open').sort((a, b) => (mine(b.id).at || 0) - (mine(a.id).at || 0)), fresh = list.filter(r => state(r) === 'new'), newest = [...fresh].sort((a, b) => b.date.localeCompare(a.date) || b.day - a.day);
+    const list = all(), going = list.filter(r => state(r) === 'open').sort((a, b) => (mine(b.id).at || 0) - (mine(a.id).at || 0)), fresh = list.filter(r => state(r) === 'new'), newest = fresh.filter(r => theme(r.theme)?.shelf !== 'personal' || r === inTheme(r.theme).find(x => state(x) === 'new')).sort((a, b) => b.date.localeCompare(a.date) || b.day - a.day);
     const main = going[0] || fresh[0], rest = [...going.slice(1, 3), ...newest].filter(r => r !== main).slice(0, 4);
     const week = Array.from({ length: 7 }, (_, i) => daysBack(6 - i)), mins = week.map(d => Math.round((S.days[today(d)] || 0) / 60)), high = Math.max(10, ...mins), sum = mins.reduce((a, b) => a + b, 0), run = streak();
     return `${head('Knowledge Library', gear)}
@@ -112,7 +112,7 @@ function show() {
 }
 // A long title gets smaller letters until it fits the back of its book
 const fit = () => view.querySelectorAll('.spine b').forEach(b => { const i = b.firstChild; let z = 20; do i.style.fontSize = z + 'px'; while ((i.offsetWidth > b.clientWidth - 8 || i.offsetHeight > b.clientHeight - 4) && --z > 11); });
-document.fonts?.ready.then(fit);
+document.fonts?.load('700 20px Gelasio').then(fit, () => {});
 const again = () => { if (!Reader.isOpen() && shown && !(shown === 'search' && document.activeElement?.id === 'q')) { places[shown] = scrollY; show(); } };
 let mine_ = false; // true: this change of the address is our own step back
 addEventListener('hashchange', () => {
