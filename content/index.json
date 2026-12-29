@@ -1,6 +1,6 @@
 {
- "app": 3,
- "updated": "2026-12-29T06:26:29.787Z",
+ "app": 4,
+ "updated": "2026-12-29T07:16:57.220Z",
  "themes": [
   {
    "id": "money",
@@ -91,6 +91,54 @@
     "Why the Soviet Union vanished without a war",
     "Recap and quiz: empires"
    ]
+  },
+  {
+   "id": "jk-land",
+   "shelf": "personal",
+   "color": "#1f6b4f",
+   "title": "Jammu and Kashmir: Land and People",
+   "blurb": "The mountains, the peoples who live between them, and how everyday life works.",
+   "days": [
+    "Mountains, valley and passes: the land of J&K",
+    "Who lives here: peoples, languages and faiths",
+    "Work, faith and good manners: living in J&K"
+   ]
+  },
+  {
+   "id": "jk-history",
+   "shelf": "personal",
+   "color": "#8a5310",
+   "title": "Jammu and Kashmir: History",
+   "blurb": "From the old kings to 1987: how a princely state became a dispute.",
+   "days": [
+    "From Kashmir’s kings to the Dogra state",
+    "1947: accession, war and a line on the map",
+    "Article 370 and the road to 1987"
+   ]
+  },
+  {
+   "id": "jk-conflict",
+   "shelf": "personal",
+   "color": "#8e2430",
+   "title": "Jammu and Kashmir: Terrorism and Conflict",
+   "blurb": "How the insurgency began, who the armed groups are, and the line they cross.",
+   "days": [
+    "How the insurgency began, and what it cost",
+    "The militant groups: who they are and how they work",
+    "The Line of Control: from 1965 to Operation Sindoor"
+   ]
+  },
+  {
+   "id": "jk-government",
+   "shelf": "personal",
+   "color": "#37478c",
+   "title": "Jammu and Kashmir: Government and Politics",
+   "blurb": "What changed in August 2019, who decides what today, and what people want.",
+   "days": [
+    "August 2019: the end of special status",
+    "Who runs J&K today",
+    "Parties, loyalties and what people want"
+   ]
   }
  ],
  "reads": [
@@ -113,6 +161,36 @@
    "date": "2026-12-27",
    "minutes": 18,
    "rev": "b5d5bafd88"
+  },
+  {
+   "id": "jk-land",
+   "theme": "jk-land",
+   "day": 1,
+   "title": "Mountains, valley and passes: the land of J&K",
+   "summary": "Almost every question about Jammu and Kashmir, from language to war, has a mountain somewhere in the answer. Start with the ground: three regions, two walls, three rivers and a few passes.",
+   "date": "2026-12-29",
+   "minutes": 14,
+   "rev": "2759f3d3b5"
+  },
+  {
+   "id": "jk-life",
+   "theme": "jk-land",
+   "day": 3,
+   "title": "Work, faith and good manners: living in J&K",
+   "summary": "How people earn, eat, pray, marry and mourn in J&K, what a guest should know, and the few words that open doors. Politics is only a small part of a day here.",
+   "date": "2026-12-29",
+   "minutes": 14,
+   "rev": "1cb427e3a1"
+  },
+  {
+   "id": "jk-people",
+   "theme": "jk-land",
+   "day": 2,
+   "title": "Who lives here: peoples, languages and faiths",
+   "summary": "“Kashmiri” is one identity among many in J&K. Meet the Dogras, Gujjars, Bakarwals, Paharis, Pandits, Shias and Sikhs, and see why nobody here can be read from one label.",
+   "date": "2026-12-29",
+   "minutes": 14,
+   "rev": "7e6d4dd183"
   },
   {
    "id": "what-money-is",

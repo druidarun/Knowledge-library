@@ -1,5 +1,5 @@
 // What the app knows and keeps: articles, places, highlights, notes and settings. Everything stays on the phone
-export const APP = 3, VERSION = '3.0';
+export const APP = 4, VERSION = '3.1';
 const FEED = 'https://raw.githubusercontent.com/druidarun/Knowledge-library/main/content/';
 // Some networks block that address. Then the same files come by GitHub's other door
 const DOOR = 'https://api.github.com/repos/druidarun/Knowledge-library/contents/content/';
@@ -24,6 +24,7 @@ const everything = async prefix => { const range = IDBKeyRange.bound(prefix, pre
 // ---- questions about it ----
 const right = x => x && Array.isArray(x.themes) && Array.isArray(x.reads) && x.themes.every(t => t.id && Array.isArray(t.days)) && x.reads.every(r => /^[a-z0-9-]+$/.test(r.id) && r.rev);
 export const theme = id => S.index.themes.find(t => t.id === id);
+export const shelf = name => S.index.themes.filter(t => (t.shelf || '') === name);
 export const mine = id => S.mine[id] || {};
 export const md = r => (S.texts[r.id]?.md || '').replace(/^---\n[^]*?\n---\n/, '');
 export const color = t => /^#[0-9a-f]{6}$/i.test(t?.color || '') ? t.color : '#1f4fd8';

@@ -2,7 +2,7 @@ plugins { id 'com.android.application' version '8.7.3' }
 android {
   namespace 'app.knowledge.library'
   compileSdk 35
-  defaultConfig { applicationId 'app.knowledge.library'; minSdk 26; targetSdk 34; versionCode 3; versionName '3.0' }
+  defaultConfig { applicationId 'app.knowledge.library'; minSdk 26; targetSdk 34; versionCode 4; versionName '3.1' }
   // The articles of the day of the build come inside the app, so that it works before its first download
   sourceSets.main.assets.srcDirs += '../../content'
   compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }

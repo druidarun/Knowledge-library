@@ -32,6 +32,7 @@ export function applyLook() {
 // ---- icons: 24 by 24, drawn with lines ----
 const I = {
   home: '<path d="M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/>', library: '<path d="M5 4v16M9.5 4v16M13.5 5l5 14.5M3 20h18"/>', search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  personal: '<circle cx="12" cy="8.2" r="3.8"/><path d="M4.5 20c.6-4.300 3.600-6.500 7.500-6.500s6.900 2.200 7.500 6.500"/>',
   saved: '<path d="M6 4h12v16l-6-4.5L6 20z"/>', bookmark: '<path d="M6.5 4h11v16L12 15.8 6.5 20z"/>', bookmarked: '<path fill="currentColor" d="M6.5 4h11v16L12 15.8 6.5 20z"/>', back: '<path d="M19 12H5M11 5.5L4.5 12l6.5 6.5"/>',
   gear: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>', listen: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/>',
   contents: '<path d="M8.5 6H20M8.5 12H20M8.5 18H20M4 6h.5M4 12h.5M4 18h.5"/>', check: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.5 2.5 4.8-5.3"/>', done: '<circle cx="12" cy="12" r="8.5" fill="currentColor"/><path stroke="var(--bg)" d="M8.5 12.3l2.5 2.5 4.8-5.3"/>',

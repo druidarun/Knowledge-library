@@ -1,5 +1,5 @@
 // The screens around the reading page: Home, Library, a volume, Search, Saved and Settings
-import { S, APP, VERSION, phone, onPhone, theme, mine, md, read, inTheme, all, part, state, left, today, daysBack, streak, setting, sync, start, saveMarks } from './data.js';
+import { S, APP, VERSION, phone, onPhone, theme, shelf, mine, md, read, inTheme, all, part, state, left, today, daysBack, streak, setting, sync, start, saveMarks } from './data.js';
 import { icon, sheet, closeSheet, toast, applyLook, hue, tone, lookSheet, hooks } from './ui.js';
 import * as Reader from './reader.js';
 const { esc, day, plain } = Lib, $ = id => document.getElementById(id), view = $('view');
@@ -10,13 +10,13 @@ const text = r => { const k = r.id + S.texts[r.id].rev; return flat[k] ||= plain
 const picture = r => `<span class="pic" style="${tone(theme(r.theme))}">${Lib.art(md(r))}</span>`;
 const line = p => `<span class="track"><i style="width:${Math.round(p * 100)}%"></i></span>`;
 const meta = r => { const s = state(r); return s === 'done' ? `<span class="fin">${icon('done')}Finished</span>` : s === 'open' ? `${left(r)} min left` : `${esc(r.minutes)} min read`; };
-const row = r => `<a class="row" href="#r-${esc(r.id)}">${picture(r)}<span class="what"><small>${esc(theme(r.theme)?.title || '')}</small><b>${esc(r.title)}</b><span class="meta">${meta(r)}</span>${state(r) === 'open' ? line(part(r)) : ''}</span></a>`;
+const row = (r, plain) => `<a class="row" href="#r-${esc(r.id)}">${picture(r)}<span class="what">${plain === true ? '' : `<small>${esc(theme(r.theme)?.title || '')}</small>`}<b>${esc(r.title)}</b><span class="meta">${meta(r)}</span>${state(r) === 'open' ? line(part(r)) : ''}</span></a>`;
 const head = (title, more = '') => `<header class="top"><h1>${title}</h1>${more}</header>`;
 const gear = `<a class="round" href="#settings" aria-label="Settings">${icon('gear')}</a>`;
 const empty = (name, title, words, more = '') => `<div class="empty">${icon(name)}<h2>${title}</h2><p>${words}</p>${more}</div>`;
 const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
 
-// The cover of a volume: its color, its name and a pattern of its own
+// The pattern of a volume, on its own page
 const P = [
   '<circle cx="95" cy="38" r="16"/><circle cx="95" cy="38" r="30"/><circle cx="95" cy="38" r="44"/><circle cx="95" cy="38" r="58"/><circle cx="95" cy="38" r="72"/>',
   '<path d="M20 84V46a20 20 0 0 1 40 0v38M12 84V46a28 28 0 0 1 56 0v38M4 84V46a36 36 0 0 1 72 0v38M100 84V46a20 20 0 0 1 40 0M92 84V46a28 28 0 0 1 56 0M84 84V46a36 36 0 0 1 72 0"/>',
@@ -27,10 +27,12 @@ const P = [
 ];
 const pattern = t => { const n = S.index.themes.indexOf(t); return `<svg viewBox="0 0 120 84" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${P[(n < 0 ? 0 : n) % P.length]}</svg>`; };
 const doneIn = t => inTheme(t.id).filter(r => state(r) === 'done').length;
-const cover = t => { const here = inTheme(t.id).length, d = doneIn(t); return `<a class="cover" href="#t-${esc(t.id)}" style="${tone(t)}">${pattern(t)}<b>${esc(t.title)}</b><span>${here ? d ? `${d} of ${t.days.length} finished` : `${here} of ${t.days.length} here` : 'Coming soon'}</span></a>`; };
+// Books stand on shelves with their backs to the front, as many on a shelf as the screen takes
+const spine = (t, i) => { const here = inTheme(t.id).length, d = doneIn(t), n = t.days.length; return `<a class="spine" href="#t-${esc(t.id)}" style="${tone(t)};--h:${[95, 88, 100, 91, 97, 86][i % 6]}%" aria-label="${esc(t.title)}, ${here} of ${n} articles here, ${d} finished"><b><i>${esc(t.title.replace(/^Jammu and Kashmir: /, 'J&K: '))}</i></b><span>${d === n ? icon('check') : here ? `${here}/${n}` : ''}</span></a>`; };
+const shelves = list => { const n = innerWidth >= 600 ? 10 : list.length < 6 ? 5 : 6, out = []; for (let i = 0; i < list.length; i += n) out.push(`<div class="shelf" style="--n:${n}">${list.slice(i, i + n).map(spine).join('')}</div>`); return out.join(''); };
 
 // ---- screens ----
-let filter = 'all', shelf = 'marks', query = '';
+let filter = 'all', kept = 'marks', query = '';
 const screens = {
   home() {
     const list = all(), going = list.filter(r => state(r) === 'open').sort((a, b) => (mine(b.id).at || 0) - (mine(a.id).at || 0)), fresh = list.filter(r => state(r) === 'new'), newest = [...fresh].sort((a, b) => b.date.localeCompare(a.date) || b.day - a.day);
@@ -39,8 +41,9 @@ const screens = {
     return `${head('Knowledge Library', gear)}
     ${S.index.app > APP ? `<a class="news" href="https://github.com/druidarun/Knowledge-library/raw/main/apk/Knowledge-Library.apk"><b>A new version of the app is ready</b><span>Download it, then tap Update. Everything you saved stays.</span></a>` : ''}
     ${main ? `<a class="hero" href="#r-${esc(main.id)}">${picture(main)}<span class="in"><small>${going[0] ? 'Continue reading' : 'Read next'}</small><b>${esc(main.title)}</b><span class="sum">${esc(main.summary)}</span>${going[0] ? line(part(main)) : ''}<span class="meta"><span>${esc(theme(main.theme)?.title || '')}</span><span>${meta(main)}</span></span></span></a>` : list.length ? empty('done', 'You have read everything', 'The next article comes at 4 in the morning or 4 in the afternoon.') : empty('library', 'No articles yet', 'Connect to the internet once, and they will be kept on this phone.')}
-    ${rest.length ? `<section><h2>${going.length > 1 ? 'Also waiting' : 'New for you'}</h2>${rest.map(row).join('')}</section>` : ''}
-    <section><h2>Volumes</h2><div class="strip">${S.index.themes.map(cover).join('')}</div></section>
+    ${rest.length ? `<section><h2>${going.length > 1 ? 'Also waiting' : 'New for you'}</h2>${rest.map(r => row(r)).join('')}</section>` : ''}
+    <section><h2>Volumes</h2>${shelves(shelf(''))}</section>
+    ${shelf('personal').length ? `<section><h2>Personal</h2>${shelves(shelf('personal'))}</section>` : ''}
     ${sum ? `<section><h2>This week</h2><div class="week"><div class="days" role="img" aria-label="${sum} minutes of reading in 7 days">${week.map((d, i) => `<span${i === 6 ? ' class="on"' : ''}><i style="height:${mins[i] ? Math.max(6, mins[i] / high * 100) : 0}%"></i><em>${d.toLocaleDateString('en-IN', { weekday: 'narrow' })}</em></span>`).join('')}</div>
     <p><b>${sum}</b> ${sum === 1 ? 'minute' : 'minutes'} read</p><p><b>${run}</b> ${run === 1 ? 'day' : 'days'} in a row</p></div></section>` : ''}
     <p class="status"><span id="status">${esc(S.status)}</span><button data-go="sync">Check now</button></p>`;
@@ -48,7 +51,12 @@ const screens = {
   library() {
     const kinds = [['all', 'All'], ['new', 'Unread'], ['open', 'Reading'], ['done', 'Finished']], list = all().filter(r => state(r) === filter);
     return `${head('Library')}<div class="chips" role="group" aria-label="Show">${kinds.map(([k, n]) => `<button data-filter="${k}" aria-pressed="${k === filter}">${n}${k === 'all' ? '' : ` <small>${all().filter(r => state(r) === k).length}</small>`}</button>`).join('')}</div>
-    ${filter === 'all' ? `<div class="covers">${S.index.themes.map(cover).join('')}</div>` : list.length ? list.map(row).join('') : { new: empty('done', 'Nothing unread', 'New articles come at 4 in the morning and 4 in the afternoon.'), open: empty('library', 'Nothing in progress', 'An article you have started waits for you here.'), done: empty('check', 'Nothing finished yet', 'When you reach the end of an article, it is kept here.') }[filter]}`;
+    ${filter === 'all' ? `${shelves(shelf(''))}${shelf('personal').length ? `<section><h2>Personal</h2>${shelves(shelf('personal'))}</section>` : ''}<p class="hint">The number on a book is how many of its articles are here.</p>` : list.length ? list.map(r => row(r)).join('') : { new: empty('done', 'Nothing unread', 'New articles come at 4 in the morning and 4 in the afternoon.'), open: empty('library', 'Nothing in progress', 'An article you have started waits for you here.'), done: empty('check', 'Nothing finished yet', 'When you reach the end of an article, it is kept here.') }[filter]}`;
+  },
+  personal() {
+    const list = shelf('personal'), here = list.flatMap(t => inTheme(t.id));
+    return `${head('Personal')}${list.length ? `<p class="lead">Written at your request, apart from the daily articles. ${plural(here.length, 'article')} here, ${here.filter(r => state(r) === 'done').length} finished.</p>${shelves(list)}
+    ${list.map(t => `<section><h2><a href="#t-${esc(t.id)}">${esc(t.title)}</a></h2>${inTheme(t.id).map(r => row(r, true)).join('') || '<p class="hint">Not written yet</p>'}</section>`).join('')}` : empty('personal', 'Nothing here yet', 'Articles that are written for you alone will stand on this shelf.')}`;
   },
   volume(id) {
     const t = theme(id); if (!t) return screens.library(); const here = inTheme(id), next = here.find(r => state(r) === 'open') || here.find(r => state(r) === 'new'), mins = here.reduce((n, r) => n + r.minutes, 0);
@@ -62,11 +70,11 @@ const screens = {
   saved() {
     const list = all(), marks = list.flatMap(r => (S.marks[r.id] || []).map(h => ({ r, h }))), books = list.flatMap(r => (mine(r.id).books || []).map((b, n) => ({ r, b, n }))), notes = list.filter(r => mine(r.id).note), favs = list.filter(r => mine(r.id).star);
     const kinds = [['marks', 'Highlights', marks], ['books', 'Bookmarks', books], ['notes', 'Notes', notes], ['favs', 'Favourites', favs]], group = (r, inside) => `<section class="set"><h2 style="${tone(theme(r.theme))}">${esc(r.title)}</h2>${inside}</section>`, by = (rows, one) => list.filter(r => rows.some(x => x.r === r)).map(r => group(r, rows.filter(x => x.r === r).map(one).join(''))).join('');
-    return `${head('Saved', marks.length + notes.length ? `<button class="round" data-go="share" aria-label="Share all highlights and notes">${icon('share')}</button>` : '')}<div class="chips" role="group" aria-label="Show">${kinds.map(([k, n, l]) => `<button data-shelf="${k}" aria-pressed="${k === shelf}">${n} <small>${l.length}</small></button>`).join('')}</div>
-    ${shelf === 'marks' ? marks.length ? by(marks, ({ r, h }) => `<a class="q ${h.color}" href="#r-${esc(r.id)}" data-at="${h.a},${h.b - h.a}">${esc(h.text)}${h.note ? `<span>${esc(h.note)}</span>` : ''}</a>`) : empty('pen', 'No highlights yet', 'While you read, press and hold a word, then choose a colour.') : ''}
-    ${shelf === 'books' ? books.length ? by(books, ({ r, b, n }) => `<a class="book" href="#r-${esc(r.id)}" data-book="${n}">${icon('bookmarked')}<span>${esc(b.text)}<small>${Math.round((b.p || 0) * 100)}%</small></span></a>`) : empty('bookmark', 'No bookmarks yet', 'Tap the ribbon at the top of an article to keep your place.') : ''}
-    ${shelf === 'notes' ? notes.length ? notes.map(r => group(r, `<a class="q" href="#r-${esc(r.id)}">${esc(mine(r.id).note)}</a>`)).join('') : empty('note', 'No notes yet', 'At the end of an article you can write what you would say about it.') : ''}
-    ${shelf === 'favs' ? favs.length ? favs.map(row).join('') : empty('heart', 'No favourites yet', 'Open the contents of an article, and add it to your favourites.') : ''}`;
+    return `${head('Saved', marks.length + notes.length ? `<button class="round" data-go="share" aria-label="Share all highlights and notes">${icon('share')}</button>` : '')}<div class="chips" role="group" aria-label="Show">${kinds.map(([k, n, l]) => `<button data-shelf="${k}" aria-pressed="${k === kept}">${n} <small>${l.length}</small></button>`).join('')}</div>
+    ${kept === 'marks' ? marks.length ? by(marks, ({ r, h }) => `<a class="q ${h.color}" href="#r-${esc(r.id)}" data-at="${h.a},${h.b - h.a}">${esc(h.text)}${h.note ? `<span>${esc(h.note)}</span>` : ''}</a>`) : empty('pen', 'No highlights yet', 'While you read, press and hold a word, then choose a colour.') : ''}
+    ${kept === 'books' ? books.length ? by(books, ({ r, b, n }) => `<a class="book" href="#r-${esc(r.id)}" data-book="${n}">${icon('bookmarked')}<span>${esc(b.text)}<small>${Math.round((b.p || 0) * 100)}%</small></span></a>`) : empty('bookmark', 'No bookmarks yet', 'Tap the ribbon at the top of an article to keep your place.') : ''}
+    ${kept === 'notes' ? notes.length ? notes.map(r => group(r, `<a class="q" href="#r-${esc(r.id)}">${esc(mine(r.id).note)}</a>`)).join('') : empty('note', 'No notes yet', 'At the end of an article you can write what you would say about it.') : ''}
+    ${kept === 'favs' ? favs.length ? favs.map(r => row(r)).join('') : empty('heart', 'No favourites yet', 'Open the contents of an article, and add it to your favourites.') : ''}`;
   },
   settings() {
     const s = S.set, sw = (k, t, sub) => `<label class="switch"><span>${t}${sub ? `<small>${sub}</small>` : ''}</span><input type="checkbox" data-on="${k}"${s[k] ? ' checked' : ''}><i></i></label>`;
@@ -89,19 +97,22 @@ function found() {
 }
 
 // ---- moving between the screens. The way back is a list: Home, then what was opened after it ----
-const TABS = ['home', 'library', 'search', 'saved'];
+const TABS = ['home', 'library', 'personal', 'search', 'saved'];
 let way = ['home'], places = {}, shown = '', target;
 const here = () => way.at(-1);
-const name = h => /^(r-[a-z0-9-]+|t-[a-z0-9-]+|home|library|search|saved|settings)$/.test(h) ? h : 'home';
+const name = h => /^(r-[a-z0-9-]+|t-[a-z0-9-]+|home|library|personal|search|saved|settings)$/.test(h) ? h : 'home';
 function show() {
   const h = here(), reading = h.startsWith('r-') && read(h.slice(2)), under = reading ? way.at(-2) || 'home' : h.startsWith('r-') ? 'home' : h;
   if (shown && !Reader.isOpen()) places[shown] = scrollY;
   if (reading) { const go = target; target = undefined; Reader.openArticle(reading, go); if (go?.find) Reader.findFor(go.find); return; }
   if (Reader.isOpen()) Reader.leave();
   view.innerHTML = under.startsWith('t-') ? screens.volume(under.slice(2)) : screens[under](); shown = under;
-  const tab = under.startsWith('t-') ? 'library' : under === 'settings' ? 'home' : under; $('tabs').querySelectorAll('a').forEach(a => { if (a.hash === '#' + tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  scrollTo(0, places[under] || 0);
+  const tab = under.startsWith('t-') ? theme(under.slice(2))?.shelf === 'personal' ? 'personal' : 'library' : under === 'settings' ? 'home' : under; $('tabs').querySelectorAll('a').forEach(a => { if (a.hash === '#' + tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  fit(); scrollTo(0, places[under] || 0);
 }
+// A long title gets smaller letters until it fits the back of its book
+const fit = () => view.querySelectorAll('.spine b').forEach(b => { const i = b.firstChild; let z = 20; do i.style.fontSize = z + 'px'; while ((i.offsetWidth > b.clientWidth - 8 || i.offsetHeight > b.clientHeight - 4) && --z > 11); });
+document.fonts?.ready.then(fit);
 const again = () => { if (!Reader.isOpen() && shown && !(shown === 'search' && document.activeElement?.id === 'q')) { places[shown] = scrollY; show(); } };
 let mine_ = false; // true: this change of the address is our own step back
 addEventListener('hashchange', () => {
@@ -120,7 +131,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#r-"]'); if (a) { const d = a.dataset; target = d.at ? { offset: +d.at.split(',')[0], len: +d.at.split(',')[1] } : d.find ? { find: d.find } : d.book ? { pos: mine(a.hash.slice(3)).books[+d.book] } : undefined; if (d.find) remember(); }
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.go === 'back') back(); if (d.go === 'sync') look(true); if (d.go === 'look') lookSheet(true); if (d.go === 'share') shareAll();
-  if (d.filter) { filter = d.filter; show(); } if (d.shelf) { shelf = d.shelf; show(); } if (d.q) { query = d.q; show(); }
+  if (d.filter) { filter = d.filter; show(); } if (d.shelf) { kept = d.shelf; show(); } if (d.q) { query = d.q; show(); }
 });
 const remember = () => { const q = query.trim(); if (q.length > 1) setting({ recent: [q, ...(S.set.recent || []).filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6) }); };
 view.addEventListener('input', e => { if (e.target.id === 'q') { query = e.target.value; $('found').innerHTML = found(); } });
@@ -138,10 +149,11 @@ hooks.look = apply => { if (Reader.isOpen()) Reader.refit(apply); else apply(); 
 hooks.drawn = () => { if (!Reader.isOpen()) show(); };
 globalThis.KL = { back, heard: Reader.heard, night: on => { S.night = on; if (S.set.auto) { hooks.look(applyLook); again(); } }, awake: () => look(false) };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { look(false); again(); } });
+addEventListener('resize', () => { if (!Reader.isOpen() && view.querySelector('.shelf') && innerWidth !== wideAt) { wideAt = innerWidth; again(); } }); let wideAt = innerWidth;
 addEventListener('online', () => look(false));
 const css = document.createElement('style'); css.textContent = Lib.READ; document.head.prepend(css);
 document.querySelectorAll('[data-i]').forEach(e => e.insertAdjacentHTML('afterbegin', icon(e.dataset.i)));
 $('leave').addEventListener('click', back);
 await start(); applyLook();
-{ const h = name(location.hash.slice(1)); if (h !== 'home') way = h.startsWith('t-') ? ['home', 'library', h] : ['home', h]; }
+{ const h = name(location.hash.slice(1)); if (h !== 'home') way = h.startsWith('t-') ? ['home', theme(h.slice(2))?.shelf === 'personal' ? 'personal' : 'library', h] : ['home', h]; }
 show(); document.body.classList.add('ready'); look(false);

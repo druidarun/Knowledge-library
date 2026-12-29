@@ -2,9 +2,9 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import '../android/app/src/main/assets/www/core.js';
-const DIR = new URL('../content/', import.meta.url), APP = 3; // APP: the newest version of the app itself
+const DIR = new URL('../content/', import.meta.url), APP = 4; // APP: the newest version of the app itself
 const { themes } = JSON.parse(fs.readFileSync(new URL('themes.json', DIR), 'utf8')), wrong = [], reads = [], places = new Map();
-themes.forEach(t => { if (!/^[a-z0-9-]+$/.test(t.id) || !/^#[0-9a-f]{6}$/i.test(t.color) || !t.title || !t.blurb || t.days?.length !== 7) wrong.push(`themes.json: ${t.id || '?'} needs id, color (#rrggbb), title, blurb and 7 days`); });
+themes.forEach(t => { if (!/^[a-z0-9-]+$/.test(t.id) || !/^#[0-9a-f]{6}$/i.test(t.color) || !t.title || !t.blurb || !(t.shelf === 'personal' ? t.days?.length : t.days?.length === 7)) wrong.push(`themes.json: ${t.id || '?'} needs id, color (#rrggbb), title, blurb and 7 days (a personal one: 1 day or more)`); });
 for (const file of fs.readdirSync(new URL('reads/', DIR)).filter(f => f.endsWith('.md')).sort()) {
   const id = file.slice(0, -3), raw = fs.readFileSync(new URL('reads/' + file, DIR), 'utf8'), bad = text => wrong.push(`${file}: ${text}`);
   // Lines "name: value" between --- and ---, then the article
@@ -37,6 +37,7 @@ for (const file of fs.readdirSync(new URL('reads/', DIR)).filter(f => f.endsWith
 if (wrong.length) { console.log('NOT written. Mend these:\n- ' + wrong.join('\n- ')); process.exit(1); }
 fs.writeFileSync(new URL('index.json', DIR), JSON.stringify({ app: APP, updated: new Date().toISOString(), themes, reads }, null, 1) + '\n');
 // The next place with no article, in the order of the themes
-const next = themes.flatMap(t => t.days.map((title, i) => ({ theme: t.id, day: i + 1, title, of: t.title }))).find(x => !places.has(x.theme + ' ' + x.day));
+// Personal volumes are written on request, so the daily articles pass them by
+const next = themes.filter(t => t.shelf !== 'personal').flatMap(t => t.days.map((title, i) => ({ theme: t.id, day: i + 1, title, of: t.title }))).find(x => !places.has(x.theme + ' ' + x.day));
 console.log(`Good: ${reads.length} articles, index.json written.`);
 console.log(next ? `Next: theme ${next.theme} (${next.of}), day ${next.day}: ${next.title}` : 'Next: every place is filled. Add a new theme of 7 days to content/themes.json, as GUIDE.md says.');

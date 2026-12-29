@@ -89,6 +89,54 @@
     "Why the Soviet Union vanished without a war",
     "Recap and quiz: empires"
    ]
+  },
+  {
+   "id": "jk-land",
+   "shelf": "personal",
+   "color": "#1f6b4f",
+   "title": "Jammu and Kashmir: Land and People",
+   "blurb": "The mountains, the peoples who live between them, and how everyday life works.",
+   "days": [
+    "Mountains, valley and passes: the land of J&K",
+    "Who lives here: peoples, languages and faiths",
+    "Work, faith and good manners: living in J&K"
+   ]
+  },
+  {
+   "id": "jk-history",
+   "shelf": "personal",
+   "color": "#8a5310",
+   "title": "Jammu and Kashmir: History",
+   "blurb": "From the old kings to 1987: how a princely state became a dispute.",
+   "days": [
+    "From Kashmir’s kings to the Dogra state",
+    "1947: accession, war and a line on the map",
+    "Article 370 and the road to 1987"
+   ]
+  },
+  {
+   "id": "jk-conflict",
+   "shelf": "personal",
+   "color": "#8e2430",
+   "title": "Jammu and Kashmir: Terrorism and Conflict",
+   "blurb": "How the insurgency began, who the armed groups are, and the line they cross.",
+   "days": [
+    "How the insurgency began, and what it cost",
+    "The militant groups: who they are and how they work",
+    "The Line of Control: from 1965 to Operation Sindoor"
+   ]
+  },
+  {
+   "id": "jk-government",
+   "shelf": "personal",
+   "color": "#37478c",
+   "title": "Jammu and Kashmir: Government and Politics",
+   "blurb": "What changed in August 2019, who decides what today, and what people want.",
+   "days": [
+    "August 2019: the end of special status",
+    "Who runs J&K today",
+    "Parties, loyalties and what people want"
+   ]
   }
  ]
 }
