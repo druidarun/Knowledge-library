@@ -1,6 +1,6 @@
 {
  "app": 4,
- "updated": "2026-12-29T07:37:27.899Z",
+ "updated": "2026-12-29T10:09:52.090Z",
  "themes": [
   {
    "id": "money",
@@ -142,6 +142,16 @@
   }
  ],
  "reads": [
+  {
+   "id": "dollar-rules",
+   "theme": "money",
+   "day": 4,
+   "title": "How the dollar came to rule",
+   "summary": "An Indian buyer and a Brazilian seller usually settle in the money of a third country. How law, war, a hotel conference and habit made that normal, and what could undo it.",
+   "date": "2026-12-29",
+   "minutes": 21,
+   "rev": "0d611aacce"
+  },
   {
    "id": "how-banks-create-money",
    "theme": "money",
