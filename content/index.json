@@ -1,6 +1,6 @@
 {
  "app": 4,
- "updated": "2026-12-30T10:13:15.355Z",
+ "updated": "2026-12-30T22:13:52.326Z",
  "themes": [
   {
    "id": "money",
@@ -311,6 +311,16 @@
    "date": "2026-12-30",
    "minutes": 13,
    "rev": "7fbe57f5c1"
+  },
+  {
+   "id": "ottoman-collapse",
+   "theme": "middle-east",
+   "day": 1,
+   "title": "The Ottoman collapse and the lines on the map",
+   "summary": "Two men drew a famous map in 1916, and almost none of it became real. What truly made the borders of the Middle East: armies, revolts, wells, oil, and a family in need of thrones.",
+   "date": "2026-12-31",
+   "minutes": 21,
+   "rev": "4d47cf681f"
   },
   {
    "id": "what-money-is",
