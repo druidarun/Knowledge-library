@@ -1,6 +1,6 @@
 {
  "app": 4,
- "updated": "2026-12-30T22:13:52.326Z",
+ "updated": "2026-12-31T10:15:15.261Z",
  "themes": [
   {
    "id": "money",
@@ -321,6 +321,16 @@
    "date": "2026-12-31",
    "minutes": 21,
    "rev": "4d47cf681f"
+  },
+  {
+   "id": "wars-1948-1967",
+   "theme": "middle-east",
+   "day": 2,
+   "title": "1948 and 1967: the wars that still shape everything",
+   "summary": "One war made a state and a people of refugees. The next, 19 years later, took six days and left a question that no one has answered. Almost every later quarrel over Israel and Palestine starts from one of the two.",
+   "date": "2026-12-31",
+   "minutes": 21,
+   "rev": "b1a1756e2b"
   },
   {
    "id": "what-money-is",
