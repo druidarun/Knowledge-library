@@ -1,6 +1,6 @@
 {
  "app": 4,
- "updated": "2026-12-31T10:15:15.261Z",
+ "updated": "2026-12-31T22:15:26.137Z",
  "themes": [
   {
    "id": "money",
@@ -161,6 +161,16 @@
    "date": "2026-12-29",
    "minutes": 21,
    "rev": "0d611aacce"
+  },
+  {
+   "id": "gulf-oil-wealth",
+   "theme": "middle-east",
+   "day": 3,
+   "title": "Oil, and how the Gulf states became rich",
+   "summary": "Finding oil did not make the Gulf rich. Forty years of bargaining over who owned it did. How a poor king’s loan in gold became some of the largest fortunes on earth, and why one narrow strait can still shut them in.",
+   "date": "2027-01-01",
+   "minutes": 21,
+   "rev": "6769bd4a7c"
   },
   {
    "id": "how-banks-create-money",
