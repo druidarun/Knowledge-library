@@ -1,6 +1,6 @@
 {
  "app": 4,
- "updated": "2027-01-01T10:09:41.025Z",
+ "updated": "2027-01-01T22:14:58.199Z",
  "themes": [
   {
    "id": "money",
@@ -331,6 +331,16 @@
    "date": "2026-12-31",
    "minutes": 21,
    "rev": "4d47cf681f"
+  },
+  {
+   "id": "sunni-shia-saudi-iran",
+   "theme": "middle-east",
+   "day": 5,
+   "title": "Sunni and Shia: faith, power and the Saudi–Iran rivalry",
+   "summary": "A quarrel over who should lead is 1,400 years old. The contest between Riyadh and Tehran dates from 1979. How an old memory came to serve a modern struggle for power.",
+   "date": "2027-01-02",
+   "minutes": 20,
+   "rev": "f72d6f1dcf"
   },
   {
    "id": "wars-1948-1967",
