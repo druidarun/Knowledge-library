@@ -1,6 +1,6 @@
 {
  "app": 4,
- "updated": "2026-12-31T22:15:26.137Z",
+ "updated": "2027-01-01T10:09:41.025Z",
  "themes": [
   {
    "id": "money",
@@ -361,6 +361,16 @@
    "date": "2026-12-29",
    "minutes": 22,
    "rev": "d868bb23a8"
+  },
+  {
+   "id": "year-1979",
+   "theme": "middle-east",
+   "day": 4,
+   "title": "1979, the year that changed the region",
+   "summary": "A king fled, a mosque was stormed and an empire marched into Kabul. Three shocks with separate causes ran into one another in a single year, and we still live among the results.",
+   "date": "2027-01-01",
+   "minutes": 19,
+   "rev": "d717bc2e7b"
   }
  ]
 }
